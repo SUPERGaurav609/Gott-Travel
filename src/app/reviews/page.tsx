@@ -7,8 +7,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { GoogleReviewsSection } from "@/components/GoogleReviewsSection";
 import { useLanguage } from "@/context/LanguageContext";
-import reviewsData from "@/data/reviews.json";
-import { Star, CheckCircle, Award, ShieldCheck, ArrowRight } from "lucide-react";
+import { Star, Award, ShieldCheck, ArrowRight } from "lucide-react";
 
 export default function ReviewsPage() {
   const { language } = useLanguage();
@@ -113,79 +112,9 @@ export default function ReviewsPage() {
         />
 
         {/* ==============================================================
-            SECTION 3: FEATURED TRAVELER HIGHLIGHTS
+            SECTION 3: BOOK YOUR OWN EXPERIENCE CTA
             ============================================================== */}
-        <section className="bg-[#F4F8FB] py-14 lg:py-20 border-b border-slate-200/80">
-          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
-            <div className="max-w-2xl space-y-1.5">
-              <div className="inline-flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#38A9E6]" />
-                <p className="t-eyebrow text-[#0097CA]">
-                  {isAr ? "قصص وتجارب مختارة" : "TRAVELER HIGHLIGHTS"}
-                </p>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#1D264B]">
-                {isAr ? "مختارات من آراء ضيوفنا" : "Memorable days shared by our guests"}
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {reviewsData.map((rev) => (
-                <article
-                  key={rev.id}
-                  className="bg-white rounded-2xl p-6 shadow-xs border border-slate-200/90 flex flex-col justify-between space-y-5 hover:shadow-lg hover:border-[#38A9E6]/60 transition-all"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex text-[#F5BA41] gap-0.5">
-                        {[...Array(rev.rating)].map((_, i) => (
-                          <Star key={i} className="w-3.5 h-3.5 fill-[#F5BA41]" />
-                        ))}
-                      </div>
-                      <span className="text-[11px] text-slate-400 font-medium">{rev.date}</span>
-                    </div>
-
-                    <div className="inline-block px-2.5 py-1 rounded-full bg-[#EAF6FD] text-[#0097CA] text-[10.5px] font-bold">
-                      {rev.experienceTitle}
-                    </div>
-
-                    <h3 className="text-base font-bold text-[#1D264B] leading-snug">
-                      &ldquo;{rev.title}&rdquo;
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {rev.comment}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-slate-100 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full overflow-hidden bg-slate-200 shrink-0">
-                      <Image
-                        src={rev.avatar}
-                        alt={rev.author}
-                        width={40}
-                        height={40}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-[#1D264B] flex items-center gap-1">
-                        <span>{rev.author}</span>
-                        <CheckCircle className="w-3.5 h-3.5 text-[#38A9E6]" />
-                      </div>
-                      <div className="text-[11px] text-slate-500">{rev.country}</div>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ==============================================================
-            SECTION 4: BOOK YOUR OWN EXPERIENCE CTA
-            ============================================================== */}
-        <section className="bg-white py-14 lg:py-18">
+        <section className="bg-[#F4F8FB] py-14 lg:py-18">
           <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
             <div className="rounded-3xl bg-[#1D264B] text-white p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-xl">
               <div className="space-y-2 max-w-2xl">

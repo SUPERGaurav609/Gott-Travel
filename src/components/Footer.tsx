@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Send, Check } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 function InstagramIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
@@ -42,30 +41,20 @@ function LinkedinIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
 
 export function Footer() {
   const { language } = useLanguage();
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email) {
-      setSubscribed(true);
-      setEmail("");
-    }
-  };
 
   return (
     <footer className="bg-[#131B3A] text-white pt-16 pb-10 border-t border-white/10">
       <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr_1fr] gap-10 lg:gap-14">
-          {/* Left Column: Brand & Newsletter Subscription */}
-          <div className="space-y-5">
+          {/* Left Column: Brand */}
+          <div className="space-y-4">
             <Link href="/" className="inline-block group">
               <div className="relative h-12 sm:h-14 md:h-16 w-48 sm:w-56 md:w-64">
                 <Image
                   src="/brand/logo-blue.png"
                   alt="GottQatar"
                   fill
-                  className="object-contain object-left rtl:object-right brightness-0 invert transition-transform duration-300 scale-[1.3] sm:scale-[1.4] md:scale-[1.5] origin-left rtl:origin-right group-hover:scale-[1.55]"
+                  className="object-contain object-left rtl:object-right brightness-0 invert transition-transform duration-300 scale-[1.15] sm:scale-[1.2] md:scale-[1.25] origin-left rtl:origin-right group-hover:scale-[1.3]"
                 />
               </div>
             </Link>
@@ -78,39 +67,9 @@ export function Footer() {
 
             <p className="text-xs sm:text-[13px] text-white/70 max-w-md leading-relaxed">
               {language === "ar"
-                ? "تجارب جديدة، وأدلة وجهات سياحية، ووصول مبكر لأفضل المواعيد — مباشرة إلى بريدك الإلكتروني."
-                : "New experiences, destination guides, and early access to limited slots — straight to your inbox."}
+                ? "سفاري خور العديد، جولات الدوحة ولوسيل، وتجارب قطر الأصيلة بإشراف فريقنا المحلي منذ عام 2010."
+                : "Curated Khor Al Adaid desert safaris, Doha & Lusail tours, and authentic Arabian hospitality operated by our Doha team since 2010."}
             </p>
-
-            <form onSubmit={handleSubscribe} className="flex max-w-md gap-2 pt-1">
-              <div className="relative flex-1">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder={language === "ar" ? "بريدك الإلكتروني" : "your@email.com"}
-                  required
-                  suppressHydrationWarning
-                  className="w-full bg-white/10 border border-white/20 rounded-full px-4 py-2.5 text-xs text-white placeholder-white/50 focus:outline-hidden focus:border-[#0097CA] transition-colors"
-                />
-              </div>
-              <button
-                type="submit"
-                className="px-5 py-2.5 rounded-full bg-[#F5BA41] hover:bg-[#e5aa30] text-[#131B3A] font-bold text-xs flex items-center gap-1.5 shadow-md transition-all cursor-pointer whitespace-nowrap"
-              >
-                {subscribed ? (
-                  <>
-                    <Check className="w-3.5 h-3.5" />
-                    <span>{language === "ar" ? "تم الاشتراك" : "Subscribed"}</span>
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-3.5 h-3.5 rtl:rotate-180" />
-                    <span>{language === "ar" ? "اشترك" : "Subscribe"}</span>
-                  </>
-                )}
-              </button>
-            </form>
           </div>
 
           {/* Right Column 1: Explore */}
@@ -192,10 +151,22 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Socials */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        {/* Bottom Bar: Copyright, Credit & Socials */}
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/60">
           <div>
             © 2010-2026 GottQatar LLC. {language === "ar" ? "جميع الحقوق محفوظة." : "All rights reserved."}
+          </div>
+
+          <div className="text-center text-white/75">
+            Crafted With <span aria-hidden="true">❤️</span> by{" "}
+            <a
+              href="https://www.worknestconnect.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#38A9E6] hover:text-[#F5BA41] transition-colors underline-offset-4 hover:underline"
+            >
+              Worknest Connect
+            </a>
           </div>
 
           <div className="flex items-center gap-2.5">

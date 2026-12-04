@@ -94,6 +94,77 @@ export function Navbar() {
   const langRef = useRef<HTMLDivElement>(null);
   const destRef = useRef<HTMLDivElement>(null);
   const expRef = useRef<HTMLDivElement>(null);
+  const expCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const destCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const langCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openedByHoverRef = useRef<"exp" | "dest" | "lang" | null>(null);
+
+  const clearHoverTimers = () => {
+    if (expCloseTimerRef.current) {
+      clearTimeout(expCloseTimerRef.current);
+      expCloseTimerRef.current = null;
+    }
+    if (destCloseTimerRef.current) {
+      clearTimeout(destCloseTimerRef.current);
+      destCloseTimerRef.current = null;
+    }
+    if (langCloseTimerRef.current) {
+      clearTimeout(langCloseTimerRef.current);
+      langCloseTimerRef.current = null;
+    }
+  };
+
+  const openExpMenu = () => {
+    clearHoverTimers();
+    openedByHoverRef.current = "exp";
+    setDestDropdownOpen(false);
+    setLangMenuOpen(false);
+    setExpDropdownOpen(true);
+  };
+
+  const scheduleCloseExpMenu = () => {
+    if (expCloseTimerRef.current) clearTimeout(expCloseTimerRef.current);
+    expCloseTimerRef.current = setTimeout(() => {
+      setExpDropdownOpen(false);
+      if (openedByHoverRef.current === "exp") openedByHoverRef.current = null;
+    }, 280);
+  };
+
+  const openDestMenu = () => {
+    clearHoverTimers();
+    openedByHoverRef.current = "dest";
+    setExpDropdownOpen(false);
+    setLangMenuOpen(false);
+    setDestDropdownOpen(true);
+  };
+
+  const scheduleCloseDestMenu = () => {
+    if (destCloseTimerRef.current) clearTimeout(destCloseTimerRef.current);
+    destCloseTimerRef.current = setTimeout(() => {
+      setDestDropdownOpen(false);
+      if (openedByHoverRef.current === "dest") openedByHoverRef.current = null;
+    }, 280);
+  };
+
+  const openLangMenu = () => {
+    clearHoverTimers();
+    openedByHoverRef.current = "lang";
+    setExpDropdownOpen(false);
+    setDestDropdownOpen(false);
+    setLangMenuOpen(true);
+  };
+
+  const scheduleCloseLangMenu = () => {
+    if (langCloseTimerRef.current) clearTimeout(langCloseTimerRef.current);
+    langCloseTimerRef.current = setTimeout(() => {
+      setLangMenuOpen(false);
+      if (openedByHoverRef.current === "lang") openedByHoverRef.current = null;
+    }, 280);
+  };
+
+  useEffect(() => {
+    return () => clearHoverTimers();
+  }, []);
 
   const pathname = usePathname();
   const isHomePage = pathname === "/";
@@ -151,7 +222,7 @@ export function Navbar() {
         No opaque white background — only frosted translucent glass with backdrop blur 
       */}
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-[90] transition-all duration-300 ${
           isHeroMode
             ? "bg-[#131B3A]/35 backdrop-blur-xl border-b border-white/15 shadow-[0_4px_24px_0_rgba(19,27,58,0.22)] py-3 sm:py-4 lg:py-5 text-white"
             : "bg-white/90 backdrop-blur-2xl border-b border-slate-200/80 shadow-[0_4px_20px_rgba(29,38,75,0.06)] py-2.5 sm:py-3 text-[#1D264B]"
@@ -160,13 +231,13 @@ export function Navbar() {
         <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-10 flex items-center justify-between gap-2 relative">
           {/* 1. LEFT: Brand Logo */}
           <Link href="/" className="shrink-0 flex items-center gap-2 group">
-            <div className="relative h-8 sm:h-12 md:h-12 lg:h-14 w-36 sm:w-44 md:w-56 lg:w-64">
+            <div className="relative h-9 sm:h-11 md:h-12 lg:h-14 w-36 sm:w-44 md:w-52 lg:w-60">
               <Image
                 src="/brand/logo-blue.png"
                 alt="GottQatar"
                 fill
                 priority
-                className={`object-contain object-left rtl:object-right transition-transform duration-300 scale-[1.3] sm:scale-[1.4] md:scale-[1.5] origin-left rtl:origin-right group-hover:scale-[1.55] ${
+                className={`object-contain object-left rtl:object-right transition-transform duration-300 scale-[1.05] sm:scale-[1.1] md:scale-[1.15] origin-left rtl:origin-right group-hover:scale-[1.2] ${
                   isHeroMode
                     ? "brightness-0 invert drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]"
                     : ""
@@ -199,33 +270,50 @@ export function Navbar() {
             {/* Menu 1: Experiences (with Mega-Dropdown) */}
             <div
               ref={expRef}
-              className="static"
-              onMouseEnter={() => setExpDropdownOpen(true)}
-              onMouseLeave={() => setExpDropdownOpen(false)}
+              className="static py-2 -my-2"
+              onMouseEnter={openExpMenu}
+              onMouseMove={() => {
+                if (!expDropdownOpen) openExpMenu();
+              }}
+              onMouseLeave={scheduleCloseExpMenu}
             >
               <button
                 type="button"
-                onClick={() => setExpDropdownOpen(!expDropdownOpen)}
-                className={`font-semibold text-[13.5px] lg:text-[14.5px] transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
+                onClick={() => {
+                  clearHoverTimers();
+                  setDestDropdownOpen(false);
+                  setLangMenuOpen(false);
+                  if (openedByHoverRef.current === "exp" && expDropdownOpen) {
+                    openedByHoverRef.current = null;
+                    return;
+                  }
+                  openedByHoverRef.current = null;
+                  setExpDropdownOpen((prev) => !prev);
+                }}
+                className={`font-semibold text-[13.5px] lg:text-[14.5px] transition-colors inline-flex items-center gap-1.5 cursor-pointer py-1 ${
                   isHeroMode
                     ? "text-white/90 hover:text-cyan-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
-                    : "text-black hover:text-[#0097CA]"
+                    : "text-[#1D264B] hover:text-[#0097CA]"
                 }`}
                 aria-expanded={expDropdownOpen}
               >
                 <span>{language === "ar" ? "تجارب" : "Experiences"}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 opacity-70 transition-transform duration-200 ${
-                    expDropdownOpen ? "rotate-180 text-cyan-400" : ""
+                    expDropdownOpen ? "rotate-180 text-[#0097CA]" : ""
                   }`}
                 />
               </button>
 
               {expDropdownOpen && (
                 <div
-                  className="absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150 w-[1060px] max-w-[calc(100vw-32px)]"
+                  onMouseEnter={openExpMenu}
+                  onMouseLeave={scheduleCloseExpMenu}
+                  className="absolute top-full left-1/2 -translate-x-1/2 pt-1.5 z-[100] w-[1060px] max-w-[calc(100vw-32px)]"
                 >
-                  <div className="bg-white/95 backdrop-blur-2xl rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.18)] border border-gray-200/90 p-5 sm:p-6 text-black max-h-[82vh] overflow-y-auto">
+                  {/* Invisible hover bridge so diagonal/slow pointer movement never hits a gap */}
+                  <div className="absolute -top-5 inset-x-0 h-6" aria-hidden="true" />
+                  <div className="relative bg-white rounded-2xl shadow-[0_24px_60px_rgba(19,27,58,0.18)] border border-slate-200 p-5 sm:p-6 text-[#1D264B] max-h-[82vh] overflow-y-auto">
                     {/* 4 Column Layout: Qatar Experiences */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
                       {EXPERIENCES_DROPDOWN_SECTIONS.map((sec) => (
@@ -278,37 +366,53 @@ export function Navbar() {
               )}
             </div>
 
-            {/* Menu 2: Destinations (with 10-Item Glassmorphic Dropdown) */}
+            {/* Menu 2: Destinations (with Dropdown) */}
             <div
               ref={destRef}
-              className="relative"
-              onMouseEnter={() => setDestDropdownOpen(true)}
-              onMouseLeave={() => setDestDropdownOpen(false)}
+              className="relative py-2 -my-2"
+              onMouseEnter={openDestMenu}
+              onMouseMove={() => {
+                if (!destDropdownOpen) openDestMenu();
+              }}
+              onMouseLeave={scheduleCloseDestMenu}
             >
               <button
                 type="button"
-                onClick={() => setDestDropdownOpen(!destDropdownOpen)}
-                className={`font-semibold text-[13.5px] lg:text-[14.5px] transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
+                onClick={() => {
+                  clearHoverTimers();
+                  setExpDropdownOpen(false);
+                  setLangMenuOpen(false);
+                  if (openedByHoverRef.current === "dest" && destDropdownOpen) {
+                    openedByHoverRef.current = null;
+                    return;
+                  }
+                  openedByHoverRef.current = null;
+                  setDestDropdownOpen((prev) => !prev);
+                }}
+                className={`font-semibold text-[13.5px] lg:text-[14.5px] transition-colors inline-flex items-center gap-1.5 cursor-pointer py-1 ${
                   isHeroMode
                     ? "text-white/90 hover:text-cyan-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
-                    : "text-black hover:text-[#0097CA]"
+                    : "text-[#1D264B] hover:text-[#0097CA]"
                 }`}
                 aria-expanded={destDropdownOpen}
               >
                 <span>{language === "ar" ? "وجهات" : "Destinations"}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 opacity-70 transition-transform duration-200 ${
-                    destDropdownOpen ? "rotate-180 text-cyan-400" : ""
+                    destDropdownOpen ? "rotate-180 text-[#0097CA]" : ""
                   }`}
                 />
               </button>
 
               {destDropdownOpen && (
                 <div
-                  className="absolute top-full left-1/2 -translate-x-1/2 pt-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
+                  onMouseEnter={openDestMenu}
+                  onMouseLeave={scheduleCloseDestMenu}
+                  className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-[100]"
                   style={{ width: "min(400px, 92vw)" }}
                 >
-                  <div className="bg-white/95 backdrop-blur-2xl rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.16)] border border-gray-200/80 p-3 text-black">
+                  <div className="absolute -top-4 inset-x-0 h-5" aria-hidden="true" />
+                  <div className="relative bg-white rounded-2xl shadow-[0_24px_60px_rgba(19,27,58,0.18)] border border-slate-200 p-3 text-[#1D264B]">
                     <div className="grid grid-cols-2 gap-1">
                       {DESTINATION_LIST.map((dest) => (
                         <Link
@@ -383,14 +487,32 @@ export function Navbar() {
           {/* 3. RIGHT: Language / Currency Toggle & Cart Button */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 md:gap-3 shrink-0">
             {/* Language & Currency Glass Pill Switcher */}
-            <div ref={langRef} className="relative">
+            <div
+              ref={langRef}
+              className="relative py-2 -my-2"
+              onMouseEnter={openLangMenu}
+              onMouseMove={() => {
+                if (!langMenuOpen) openLangMenu();
+              }}
+              onMouseLeave={scheduleCloseLangMenu}
+            >
               <button
                 type="button"
-                onClick={() => setLangMenuOpen(!langMenuOpen)}
+                onClick={() => {
+                  clearHoverTimers();
+                  setExpDropdownOpen(false);
+                  setDestDropdownOpen(false);
+                  if (openedByHoverRef.current === "lang" && langMenuOpen) {
+                    openedByHoverRef.current = null;
+                    return;
+                  }
+                  openedByHoverRef.current = null;
+                  setLangMenuOpen((prev) => !prev);
+                }}
                 className={`inline-flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-[12px] font-bold rounded-full px-2.5 sm:px-3.5 py-1.5 sm:py-2 transition-all cursor-pointer backdrop-blur-xl whitespace-nowrap ${
                   isHeroMode
                     ? "bg-white/12 hover:bg-white/20 text-white border border-white/25 shadow-[0_4px_16px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.25)]"
-                    : "bg-black/[0.06] hover:bg-black/[0.1] text-black border border-black/15 shadow-xs"
+                    : "bg-black/[0.06] hover:bg-black/[0.1] text-[#1D264B] border border-black/15 shadow-xs"
                 }`}
                 title="Switch Language / Currency"
               >
@@ -398,12 +520,22 @@ export function Navbar() {
                 <span className="uppercase tracking-wider font-bold">
                   {language.toUpperCase()} <span className="hidden sm:inline">· {currentCurrency.code}</span>
                 </span>
-                <ChevronDown className="w-3 h-3 opacity-70" />
+                <ChevronDown
+                  className={`w-3 h-3 opacity-70 transition-transform duration-200 ${
+                    langMenuOpen ? "rotate-180 text-[#0097CA]" : ""
+                  }`}
+                />
               </button>
 
-              {/* Glassmorphic Language / Currency Popup Dropdown */}
+              {/* Language & Currency Popup Dropdown */}
               {langMenuOpen && (
-                <div className="absolute right-0 rtl:right-auto rtl:left-0 top-full mt-2 w-[300px] sm:w-[380px] max-w-[92vw] max-h-[80vh] overflow-y-auto bg-white/95 backdrop-blur-2xl rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.15)] border border-gray-200/80 p-4 sm:p-5 z-50 space-y-4 text-black animate-in fade-in slide-in-from-top-2">
+                <div
+                  onMouseEnter={openLangMenu}
+                  onMouseLeave={scheduleCloseLangMenu}
+                  className="absolute right-0 rtl:right-auto rtl:left-0 top-full pt-2 z-[100]"
+                >
+                  <div className="absolute -top-4 inset-x-0 h-5" aria-hidden="true" />
+                  <div className="relative w-[300px] sm:w-[380px] max-w-[92vw] max-h-[80vh] overflow-y-auto bg-white rounded-2xl shadow-[0_24px_60px_rgba(19,27,58,0.18)] border border-slate-200 p-4 sm:p-5 space-y-4 text-[#1D264B]">
                   {/* Header */}
                   <div className="flex items-center justify-between pb-3 border-b border-gray-200/80">
                     <div>
@@ -508,6 +640,7 @@ export function Navbar() {
                       })}
                     </div>
                   </div>
+                </div>
                 </div>
               )}
             </div>
