@@ -6,12 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { QatarCityCatalogSection } from "@/components/QatarCityCatalogSection";
-import { MuseumCulturalCatalogSection } from "@/components/MuseumCulturalCatalogSection";
-import { ComboToursCatalogSection } from "@/components/ComboToursCatalogSection";
-import { BeyondDohaCatalogSection } from "@/components/BeyondDohaCatalogSection";
-import { AdventureWaterparkCatalogSection } from "@/components/AdventureWaterparkCatalogSection";
-import { DesertSafariCatalogSection } from "@/components/DesertSafariCatalogSection";
+import { GoogleReviewsSection } from "@/components/GoogleReviewsSection";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCurrency } from "@/context/CurrencyContext";
 
@@ -21,225 +16,182 @@ import { CatalogExperience } from "@/types";
 import {
   Search,
   Star,
-  Play,
-  Check
+  Check,
+  ShieldCheck,
+  Clock,
+  MapPin,
+  Sparkles,
+  ArrowRight,
+  Compass,
+  Users
 } from "lucide-react";
 
 // ============================================================================
-// STATIC SECTION DEFINITIONS MATCHING HOMEPAGEFINAL.PNG
+// BRAND-ALIGNED HOMEPAGE DATA (VERIFIED CLEAN QATAR IMAGERY ONLY)
 // ============================================================================
 
+const CLEAN_IMAGE_OVERRIDES: Record<string, string> = {
+  "doha-city-tour-with-desert-safari-7-hours": "/images/desert_safari_halfday.jpg",
+  "museum-of-illusions-doha": "/images/tour_lusail_city.jpg",
+  "doha-fishing-tour-10-hours": "/images/dest_doha.jpg",
+  "purple-island-kayaking-tour-4-hours": "/images/desert_safari_sunrise.jpg",
+  "dukhan-west-coast-tour-4-hours": "/images/desert_safari_sunset.jpg",
+  "panda-house-al-khor-with-zoo-tour-4-hours": "/images/tour_doha_city_fullday.jpg",
+  "zubara-north-coast-tour-with-kayaking-7-hours": "/images/cat_historical.jpg",
+};
+
+function getHomepageTourImage(tour: CatalogExperience): string {
+  return CLEAN_IMAGE_OVERRIDES[tour.slug] ?? tour.image;
+}
+
 const SEARCH_CHIPS = [
-  { label: "Doha Desert Safari", labelAr: "سفاري صحراء الدوحة", term: "Desert Safari" },
-  { label: "Inland Sea Khor Al Adaid", labelAr: "خور العديد والبحر الداخلي", term: "Inland Sea" },
-  { label: "Lusail City Tour", labelAr: "جولة مدينة لوسيل", term: "Lusail" },
-  { label: "Souq Waqif & Dhow Cruise", labelAr: "سوق واقف والرحلة البحرية", term: "Dhow Cruise" },
-  { label: "Meryal & Waterparks", labelAr: "حدائق مريال والمدن المائية", term: "Waterpark" }
+  { label: "Inland Sea Safari", labelAr: "سفاري خور العديد", term: "Desert Safari" },
+  { label: "Doha & Souq Waqif", labelAr: "الدوحة وسوق واقف", term: "Doha" },
+  { label: "Lusail Skyline", labelAr: "أفق مدينة لوسيل", term: "Lusail" },
+  { label: "Cultural & Museums", labelAr: "المتاحف والتراث", term: "Museum" },
+  { label: "Quad & Adventure", labelAr: "الدبابات والمغامرة", term: "Quad" }
 ];
 
 const CATEGORIES = [
   {
-    id: "desert",
-    name: "Desert",
-    nameAr: "صحراء",
-    image: "/images/cat_desert.jpg",
-    href: "/categories/desert"
+    id: "Desert",
+    name: "Desert Safari",
+    nameAr: "سفاري الصحراء",
+    subtitle: "Inland Sea & Dunes",
+    subtitleAr: "خور العديد والكثبان",
+    image: "/images/desert_safari_sunrise.jpg",
+    href: "/experiences?category=Desert"
   },
   {
-    id: "historical",
-    name: "Historical",
-    nameAr: "تاريخي",
-    image: "/images/cat_historical.jpg",
-    href: "/categories/historical"
+    id: "City",
+    name: "Doha & Dhow Cruise",
+    nameAr: "الدوحة والرحلة البحرية",
+    subtitle: "Skyline & Corniche",
+    subtitleAr: "الأبراج والكورنيش",
+    image: "/images/combo_dhow_cruise.jpg",
+    href: "/experiences?category=City"
   },
   {
-    id: "adventure",
-    name: "Adventure",
-    nameAr: "مغامرة",
-    image: "/images/cat_adventure.jpg",
-    href: "/categories/adventure"
+    id: "Cultural",
+    name: "Katara & Culture",
+    nameAr: "كتارا والثقافة",
+    subtitle: "Heritage & Souqs",
+    subtitleAr: "التراث وسوق واقف",
+    image: "/images/tour_katara_cultural.jpg",
+    href: "/experiences?category=Cultural"
   },
   {
-    id: "city-tours",
-    name: "City Tours",
-    nameAr: "جولات المدينة",
-    image: "/images/cat_city-tours.jpg",
-    href: "/categories/city-tours"
+    id: "Island",
+    name: "Banana Island",
+    nameAr: "جزيرة البنانا",
+    subtitle: "Luxury Day Resort",
+    subtitleAr: "منتجع جزيرة فاخر",
+    image: "/images/tour_banana_island.jpg",
+    href: "/experiences/banana-island-day-tour-doha"
+  },
+  {
+    id: "Adventure",
+    name: "Meryal & Parks",
+    nameAr: "مريال والمغامرات",
+    subtitle: "Waterparks & Thrills",
+    subtitleAr: "الحدائق المائية والترفيه",
+    image: "/images/adventure_meryal_waterpark.jpg",
+    href: "/experiences?category=Adventure"
   },
   {
     id: "multiday",
-    name: "Multiday",
-    nameAr: "عدة أيام",
-    image: "/images/cat_multiday.jpg",
+    name: "Overnight Camps",
+    nameAr: "التخييم والمبيت",
+    subtitle: "Under Desert Stars",
+    subtitleAr: "تحت نجوم الصحراء",
+    image: "/images/desert_safari_overnight.jpg",
     href: "/multiday"
-  },
-  {
-    id: "cultural",
-    name: "Cultural",
-    nameAr: "ثقافي",
-    image: "/images/cat_cultural.jpg",
-    href: "/categories/cultural"
   }
 ];
 
-const WHERE_TO_DESTINATIONS = [
-  { id: "all", label: "All Qatar Tours", labelAr: "جميع جولات قطر" },
-  { id: "desert", label: "Desert Safari", labelAr: "رحلات السفاري الصحراوية" },
-  { id: "city", label: "City & Lusail", labelAr: "جولات المدينة ولوسيل" },
-  { id: "adventure", label: "Adventure & Parks", labelAr: "المغامرات والمدن المائية" },
-  { id: "culture", label: "Culture & Museums", labelAr: "الثقافة والمتاحف" },
-  { id: "beyond", label: "Beyond Doha", labelAr: "رحلات خارج الدوحة" }
+const CURATED_TABS = [
+  { id: "highlights", label: "Top Highlights", labelAr: "أبرز التجارب" },
+  { id: "desert", label: "Desert Safari", labelAr: "سفاري الصحراء" },
+  { id: "city", label: "Doha & Lusail", labelAr: "الدوحة ولوسيل" },
+  { id: "culture", label: "Culture & Heritage", labelAr: "الثقافة والتراث" },
+  { id: "adventure", label: "Adventure & Parks", labelAr: "المغامرات والحدائق" }
 ];
 
-const VIDEO_REELS = [
-  {
-    id: "reel-1",
-    title: "Doha Inland Sea & Sunset Desert Safari",
-    titleAr: "سفاري صحراء خور العديد وغروب الشمس في قطر",
-    poster: "/images/desert_safari_sunset.jpg",
-    href: "/experiences/sunset-desert-safari"
-  },
-  {
-    id: "reel-2",
-    title: "Lusail City & Katara Towers Tour",
-    titleAr: "جولة مدينة لوسيل وأبراج كتارا الأيقونية",
-    poster: "/images/tour_lusail_city.jpg",
-    href: "/experiences/lusail-city-tour-4-hours"
-  },
-  {
-    id: "reel-3",
-    title: "Traditional Dhow Cruise with Doha Skyline",
-    titleAr: "رحلة بحرية بالمركب التقليدي مع أفق الدوحة",
-    poster: "/images/combo_dhow_cruise.jpg",
-    href: "/experiences/doha-city-tour-with-dhow-cruise-4-5-hours"
-  },
-  {
-    id: "reel-4",
-    title: "Meryal Waterpark & Desert Falls Adventures",
-    titleAr: "مغامرات حديقة مريال المائية وشلالات الصحراء",
-    poster: "/images/adventure_meryal_waterpark.jpg",
-    href: "/experiences/meryal-waterpark-ultimate-water-adventure"
-  },
-  {
-    id: "reel-5",
-    title: "Purple Island Mangroves Kayaking",
-    titleAr: "تجديف قوارب الكاياك في غابات القرم بجزيرة بن غنام",
-    poster: "/images/beyond_purple_island.jpg",
-    href: "/experiences/purple-island-kayaking-tour-4-hours"
-  }
-];
+const CURATED_SLUGS_BY_TAB: Record<string, string[]> = {
+  highlights: [
+    "half-day-desert-safari-inland-sea-qatar",
+    "doha-city-tour-with-dhow-cruise-4-5-hours",
+    "katara-cultural-tour-2-hours",
+    "banana-island-day-tour-doha"
+  ],
+  desert: [
+    "half-day-desert-safari-inland-sea-qatar",
+    "sunrise-desert-safari",
+    "sunset-desert-safari",
+    "overnight-desert-safari-qatar"
+  ],
+  city: [
+    "doha-city-tour-with-dhow-cruise-4-5-hours",
+    "full-day-doha-city-tour-6-hours",
+    "doha-express-city-tour-4-hours",
+    "lusail-city-tour-4-hours"
+  ],
+  culture: [
+    "katara-cultural-tour-2-hours",
+    "sheikh-faisal-museum-camel-track-tour",
+    "full-day-museum-tour-6-hours",
+    "doha-express-city-tour-4-hours"
+  ],
+  adventure: [
+    "meryal-waterpark-ultimate-water-adventure",
+    "banana-island-day-tour-doha",
+    "full-day-desert-safari-with-quad-bike-inland-sea",
+    "half-day-desert-safari-inland-sea-qatar"
+  ]
+};
 
-const WHERE_WE_GO_DESTINATIONS = [
+const SIGNATURE_ESCAPES = [
   {
-    id: "doha",
-    slug: "doha",
-    name: "Doha City & Lusail",
-    nameAr: "مدينة الدوحة ولوسيل",
-    experienceCount: "10 experiences",
-    experienceCountAr: "10 تجارب",
-    tagline: "Futuristic skyscrapers, Souq Waqif & Katara",
-    taglineAr: "أبراج عصرية، سوق واقف، والقرية الثقافية كتارا",
-    image: "/images/dest_doha.jpg"
-  },
-  {
-    id: "inland-sea",
-    slug: "doha",
-    name: "Inland Sea & Sealine Desert",
-    nameAr: "خور العديد وصحراء سيلين",
-    experienceCount: "5 experiences",
-    experienceCountAr: "5 تجارب",
-    tagline: "UNESCO recognized dunes meeting the turquoise sea",
-    taglineAr: "كثبان رملية ساحرة تعانق مياه الخليج الفيروزية",
-    image: "/images/hero_desert_safari.jpg"
-  },
-  {
-    id: "al-khor",
-    slug: "doha",
-    name: "Al Khor & Purple Island",
-    nameAr: "الخور وجزيرة بن غنام (الأرجوانية)",
-    experienceCount: "4 experiences",
-    experienceCountAr: "4 تجارب",
-    tagline: "Mangrove kayaking, Panda House & Al Thakhira",
-    taglineAr: "تجديف قوارب الكاياك بين أشجار القرم وبيت الباندا",
-    image: "/images/beyond_purple_island.jpg"
-  },
-  {
-    id: "west-coast",
-    slug: "doha",
-    name: "Zekreet & Dukhan West Coast",
-    nameAr: "دخان والساحل الغربي وزكريت",
-    experienceCount: "3 experiences",
-    experienceCountAr: "3 تجارب",
-    tagline: "Limestone rock formations, untouched beaches & art",
-    taglineAr: "تشكيلات صخرية ساحرة وشواطئ هادئة وفنون صحراوية",
-    image: "/images/beyond_dukhan_west_coast.jpg"
-  },
-  {
-    id: "banana-island",
-    slug: "doha",
-    name: "Banana Island & Waterparks",
-    nameAr: "جزيرة البنانا والمدن المائية",
-    experienceCount: "5 experiences",
-    experienceCountAr: "5 تجارب",
-    tagline: "Luxury island day trip, Meryal & Desert Falls",
-    taglineAr: "منتجع البنانا الفاخر ومريال ومدينة شلالات الصحراء",
-    image: "/images/tour_banana_island.jpg"
-  }
-];
-
-const MOODS = [
-  { id: "bucket-list", label: "Bucket-list icons", labelAr: "معالم لا تفوّت" },
-  { id: "adrenaline", label: "Adrenaline rush", labelAr: "حماس وإثارة" },
-  { id: "romantic", label: "Romantic escapes", labelAr: "أجواء رومانسية" },
-  { id: "family", label: "Family outing", labelAr: "رحلات عائلية" },
-  { id: "culture", label: "Culture & heritage", labelAr: "ثقافة وتراث" },
-  { id: "water", label: "On the water", labelAr: "أنشطة بحرية" },
-  { id: "flavours", label: "Local flavours", labelAr: "نكهات ومأكولات" },
-  { id: "epic", label: "Epic journeys", labelAr: "رحلات ملحمية" }
-];
-
-const MULTIDAY_JOURNEYS = [
-  {
-    id: "multi-1",
+    id: "escape-1",
     slug: "overnight-desert-safari-qatar",
-    title: "Overnight Desert Safari Experience Qatar",
-    titleAr: "تجربة سفاري صحراوي مبيت في قطر",
-    destination: "Inland Sea & Sealine",
-    destinationAr: "خور العديد وسيلين",
-    nextDate: "DAILY DEPARTURES",
-    nextDateAr: "انطلاق يومي",
+    title: "Overnight Desert Camp Under the Stars",
+    titleAr: "مبيت في مخيم صحراوي تحت النجوم",
+    destination: "Khor Al Adaid · Overnight",
+    destinationAr: "خور العديد · مبيت",
+    badge: "Signature Escape",
+    badgeAr: "تجربة مميزة",
     rating: 4.95,
     reviews: 1420,
     price: 1800,
     image: "/images/desert_safari_overnight.jpg"
   },
   {
-    id: "multi-2",
+    id: "escape-2",
     slug: "full-day-desert-safari-with-quad-bike-inland-sea",
-    title: "Full Day Desert Safari with Quad Bike Inland Sea",
-    titleAr: "سفاري صحراوي يوم كامل مع دراجات الدفع الرباعي والبحر الداخلي",
-    destination: "Khor Al Adaid",
-    destinationAr: "خور العديد",
-    nextDate: "DAILY DEPARTURES",
-    nextDateAr: "انطلاق يومي",
+    title: "Full Day Inland Sea & Quad Bike Expedition",
+    titleAr: "سفاري يوم كامل مع دراجات الدفع الرباعي",
+    destination: "Sealine Dunes · 8 Hours",
+    destinationAr: "كثبان سيلين · 8 ساعات",
+    badge: "Best Value",
+    badgeAr: "الأكثر طلباً",
     rating: 4.92,
     reviews: 1180,
     price: 1000,
     image: "/images/desert_safari_fullday_atv.jpg"
   },
   {
-    id: "multi-3",
-    slug: "doha-fishing-tour-10-hours",
-    title: "Doha Fishing Tour – 10 Hours Deep Sea Expedition",
-    titleAr: "رحلة صيد الأسماك في الدوحة – 10 ساعات في أعماق الخليج",
-    destination: "Doha Marine Coast",
-    destinationAr: "سواحل الدوحة البحرية",
-    nextDate: "DAILY DEPARTURES",
-    nextDateAr: "انطلاق يومي",
+    id: "escape-3",
+    slug: "lusail-city-tour-4-hours",
+    title: "Lusail Marina, Katara Towers & City Tour",
+    titleAr: "جولة مرسى لوسيل وأبراج كتارا والمدينة",
+    destination: "Doha & Lusail · 4 Hours",
+    destinationAr: "الدوحة ولوسيل · 4 ساعات",
+    badge: "Private Guide",
+    badgeAr: "مرشد خاص",
     rating: 4.90,
     reviews: 840,
-    price: 2000,
-    image: "/images/adventure_doha_fishing.jpg"
+    price: 550,
+    image: "/images/tour_lusail_city.jpg"
   }
 ];
 
@@ -247,17 +199,11 @@ export default function HomePage() {
   const router = useRouter();
   const { language } = useLanguage();
   const { formatPrice } = useCurrency();
+  const isAr = language === "ar";
 
-  // Search State
   const [searchQuery, setSearchQuery] = useState("");
+  const [activeTab, setActiveTab] = useState<string>("highlights");
 
-  // Section 3: "Where to, first?" Filter State
-  const [selectedWhereToDest, setSelectedWhereToDest] = useState("all");
-
-  // Section 8: "Pick a mood" Filter State
-  const [selectedMood, setSelectedMood] = useState("family");
-
-  // Handle Search Submission
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
@@ -271,119 +217,111 @@ export default function HomePage() {
     router.push(`/experiences?q=${encodeURIComponent(term)}`);
   };
 
-  // Section 3: Tours for "Where to, first?"
-  const whereToTours = useMemo(() => {
-    const list = catalogData as CatalogExperience[];
-    if (selectedWhereToDest === "all") {
-      return list.slice(0, 8);
-    }
-    const matched = list.filter((item) => {
-      const cat = ((item as any).categoryName || (item as any).category || "").toLowerCase();
-      const slug = item.slug.toLowerCase();
-      if (selectedWhereToDest === "desert") return cat.includes("desert") || slug.includes("desert");
-      if (selectedWhereToDest === "city") return cat.includes("city") || slug.includes("city") || slug.includes("lusail");
-      if (selectedWhereToDest === "adventure") return cat.includes("adventure") || slug.includes("water") || slug.includes("ski") || slug.includes("fishing");
-      if (selectedWhereToDest === "culture") return cat.includes("cultural") || cat.includes("historical") || slug.includes("museum");
-      if (selectedWhereToDest === "beyond") return slug.includes("panda") || slug.includes("dukhan") || slug.includes("purple") || slug.includes("zubara");
-      return true;
-    });
-    return (matched.length > 0 ? matched : list).slice(0, 8);
-  }, [selectedWhereToDest]);
-
-  // Section 8: Tours for "Pick a mood, we'll pick the tour."
-  const moodTours = useMemo(() => {
-    const list = catalogData as CatalogExperience[];
-    return list.slice(0, 8);
-  }, []);
+  const curatedTours = useMemo(() => {
+    const allTours = catalogData as CatalogExperience[];
+    const targetSlugs = CURATED_SLUGS_BY_TAB[activeTab] ?? CURATED_SLUGS_BY_TAB.highlights;
+    const selected = targetSlugs
+      .map((slug) => allTours.find((t) => t.slug === slug))
+      .filter((t): t is CatalogExperience => Boolean(t));
+    return selected.length > 0 ? selected : allTours.slice(0, 4);
+  }, [activeTab]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFBFC] text-black font-sans">
+    <div className="min-h-screen flex flex-col bg-[#FAFBFC] text-[#1D264B] font-sans">
       <Navbar />
 
       <main className="flex-1">
         {/* ==============================================================
-            SECTION 1: HERO HEADER WITH SEARCH CAPSULE & TRUST PILLS
+            SECTION 1: HERO HEADER — NAVY, SKY BLUE & WARM SUN YELLOW
             ============================================================== */}
-        <section className="relative min-h-[620px] sm:min-h-[680px] md:min-h-[720px] lg:min-h-[780px] flex flex-col justify-center bg-[#0A2234] text-white overflow-hidden pt-28 sm:pt-32 md:pt-36 lg:pt-40 pb-24 sm:pb-24 md:pb-20">
-          {/* Pristine Clean Desert Hero Background */}
+        <section className="relative min-h-[600px] sm:min-h-[650px] lg:min-h-[720px] flex flex-col justify-center bg-[#131B3A] text-white overflow-hidden pt-28 sm:pt-32 lg:pt-36 pb-24">
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <Image
               src="/brand/hero/home-hero.jpg"
-              alt="Golden Arabian Desert Dunes at Sunset"
+              alt="Gott Qatar 4x4 Land Cruisers crossing golden desert dunes alongside Khor Al Adaid Inland Sea at sunset"
               fill
               priority
               className="object-cover object-center"
             />
-            {/* Natural Atmospheric Vignette */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0A2234]/95 via-[#0A2234]/40 to-black/35" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0A2234]/85 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#131B3A] via-[#131B3A]/55 to-[#131B3A]/45" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#131B3A]/90 via-[#1D264B]/45 to-transparent rtl:bg-gradient-to-l" />
           </div>
 
-          <div className="relative z-10 max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 w-full space-y-4 sm:space-y-5">
-            {/* Kicker / Eyebrow */}
-            <p className="t-eyebrow text-white/85 tracking-[0.16em] sm:tracking-[0.2em] text-[9.5px] sm:text-xs">
-              {language === "ar"
-                ? "الدوحة، قطر · تنظيم الرحلات السياحية منذ 2010"
-                : "DOHA, QATAR · OPERATING SINCE 2010"}
-            </p>
+          <div className="relative z-10 max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 w-full space-y-5">
+            {/* Brand Pill */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
+              <span className="w-2 h-2 rounded-full bg-[#F5BA41]" />
+              <span className="t-eyebrow text-white/95 tracking-[0.16em]">
+                {isAr
+                  ? "الدوحة، قطر · تنظيم الرحلات السياحية منذ 2010"
+                  : "DOHA, QATAR · OPERATING SINCE 2010"}
+              </span>
+            </div>
 
-            {/* Main H1 Headline */}
-            <h1 className="t-hero-title text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold sm:font-semibold tracking-tight text-white leading-[1.14] sm:leading-[1.08] max-w-3xl">
-              {language === "ar"
-                ? "تجارب تستحق أن تخطط يومك حولها."
-                : "Experiences worth planning the day around."}
+            {/* Headline */}
+            <h1 className="t-hero-title text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold tracking-tight text-white leading-[1.12] max-w-3xl">
+              {isAr ? (
+                <>
+                  اكتشف جمال قطر مع{" "}
+                  <span className="text-[#F5BA41]">جوّ قطر</span> — برحلات صُممت بشغف.
+                </>
+              ) : (
+                <>
+                  Experience Qatar the{" "}
+                  <span className="text-[#F5BA41]">local</span> way, from golden dunes to Doha’s coast.
+                </>
+              )}
             </h1>
 
             {/* Subtitle */}
-            <p className="text-xs sm:text-sm md:text-base text-white/90 max-w-2xl font-normal leading-relaxed">
-              {language === "ar"
-                ? "رحلات السفاري الصحراوية لخور العديد، جولات مدينة لوسيل، الرحلات البحرية بالداو، وتجارب قطر الأصيلة."
-                : "Desert safaris to the Inland Sea, futuristic Lusail tours, traditional dhow cruises, and curated experiences across Qatar."}
+            <p className="text-sm sm:text-base text-white/90 max-w-2xl leading-relaxed">
+              {isAr
+                ? "فريق قطري محلي ينظم لك سفاري خور العديد، جولات الدوحة ولوسيل، والرحلات البحرية والثقافية بأعلى معايير الضيافة."
+                : "Your Doha-based travel partner for Inland Sea 4x4 safaris, cultural walks through Souq Waqif, and tailored Qatar journeys."}
             </p>
 
-            {/* WHAT CAN WE PLAN FOR YOU? Search Glass Capsule */}
-            <div className="pt-1 sm:pt-2 max-w-2xl w-full">
+            {/* Search Capsule */}
+            <div className="pt-1 max-w-2xl w-full">
               <form
                 onSubmit={handleSearchSubmit}
-                className="bg-white/[0.14] hover:bg-white/[0.18] backdrop-blur-xl border border-white/25 rounded-xl sm:rounded-2xl p-3.5 sm:p-5 shadow-[0_16px_40px_rgba(0,0,0,0.3)] transition-all"
+                className="bg-white/[0.13] hover:bg-white/[0.17] backdrop-blur-xl border border-white/25 rounded-2xl p-4 sm:p-5 shadow-[0_20px_50px_rgba(19,27,58,0.45)] transition-all"
               >
-                <label className="block text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider text-white/75 mb-2 sm:mb-2.5">
-                  {language === "ar" ? "ماذا يمكننا أن نخطط لك؟" : "WHAT CAN WE PLAN FOR YOU?"}
+                <label className="block text-[10.5px] font-bold uppercase tracking-wider text-[#FAD375] mb-2.5">
+                  {isAr ? "ماذا تود أن تستكشف في قطر؟" : "WHERE WOULD YOU LIKE TO EXPLORE?"}
                 </label>
 
-                {/* Search Input Bar */}
                 <div className="relative flex items-center">
-                  <Search className="absolute left-3 rtl:left-auto rtl:right-3 sm:left-3.5 sm:rtl:left-auto sm:rtl:right-3.5 w-4 h-4 text-white/70 pointer-events-none" />
+                  <Search className="absolute left-3.5 rtl:left-auto rtl:right-3.5 w-4 h-4 text-[#38A9E6] pointer-events-none" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={
-                      language === "ar"
-                        ? "ابحث عن الجولات، التجارب، والوجهات..."
-                        : "Search for tours, experiences, locations"
+                      isAr
+                        ? "ابحث عن سفاري، الدوحة، لوسيل، أو متاحف..."
+                        : "Search Inland Sea, Lusail, Souq Waqif, or desert camp..."
                     }
                     suppressHydrationWarning
-                    className="w-full pl-9 pr-20 rtl:pl-20 rtl:pr-9 sm:pl-10 sm:pr-24 rtl:sm:pl-24 rtl:sm:pr-10 py-2.5 sm:py-3 rounded-lg sm:rounded-xl bg-black/35 hover:bg-black/45 focus:bg-black/55 text-white placeholder-white/60 text-xs sm:text-sm border border-white/20 focus:outline-hidden focus:border-cyan-300 transition-all font-medium"
+                    className="w-full pl-10 pr-24 rtl:pl-24 rtl:pr-10 py-3 rounded-xl bg-[#131B3A]/75 hover:bg-[#131B3A]/85 focus:bg-[#131B3A] text-white placeholder-white/60 text-xs sm:text-sm border border-white/20 focus:outline-hidden focus:border-[#38A9E6] transition-all font-medium"
                   />
                   <button
                     type="submit"
-                    className="absolute right-1.5 rtl:right-auto rtl:left-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-md sm:rounded-lg bg-[#0097CA] hover:bg-[#0083B0] text-white text-[11px] sm:text-xs font-bold transition-all shadow-sm cursor-pointer whitespace-nowrap"
+                    className="absolute right-1.5 rtl:right-auto rtl:left-1.5 px-4 py-2 rounded-lg bg-[#38A9E6] hover:bg-[#0097CA] text-white text-xs font-bold transition-all shadow-sm cursor-pointer whitespace-nowrap"
                   >
-                    {language === "ar" ? "بحث" : "Search"}
+                    {isAr ? "بحث" : "Search"}
                   </button>
                 </div>
 
-                {/* Quick Search Chips */}
-                <div className="mt-2.5 sm:mt-3.5 flex flex-wrap items-center gap-1.5 sm:gap-2">
+                {/* Quick Chips */}
+                <div className="mt-3 flex flex-wrap items-center gap-2">
                   {SEARCH_CHIPS.map((chip) => (
                     <button
                       key={chip.label}
                       type="button"
                       onClick={() => handleChipClick(chip.term)}
-                      className="text-[10.5px] sm:text-[11px] font-semibold text-white/90 bg-white/10 hover:bg-white/20 border border-white/20 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full transition-all cursor-pointer backdrop-blur-xs"
+                      className="text-[11px] font-semibold text-white/90 bg-white/10 hover:bg-[#F5BA41] hover:text-[#131B3A] border border-white/20 hover:border-[#F5BA41] px-3 py-1 rounded-full transition-all cursor-pointer"
                     >
-                      {language === "ar" ? chip.labelAr : chip.label}
+                      {isAr ? chip.labelAr : chip.label}
                     </button>
                   ))}
                 </div>
@@ -392,60 +330,87 @@ export default function HomePage() {
           </div>
 
           {/* Bottom Trust Strip */}
-          <div className="absolute bottom-0 inset-x-0 bg-black/50 backdrop-blur-md border-t border-white/15 py-2.5 sm:py-3 z-10">
-            <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 flex items-center justify-between sm:justify-start gap-3 sm:gap-8 md:gap-10 text-[11px] sm:text-xs font-semibold text-white/90 overflow-x-auto no-scrollbar">
-              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <Star className="w-3.5 sm:w-4 h-3.5 sm:h-4 fill-amber-400 text-amber-400 shrink-0" />
+          <div className="absolute bottom-0 inset-x-0 bg-[#131B3A]/85 backdrop-blur-md border-t border-white/15 py-3 z-10">
+            <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 flex items-center justify-between sm:justify-start gap-5 sm:gap-9 text-[11px] sm:text-xs font-semibold text-white/95 overflow-x-auto no-scrollbar">
+              <div className="flex items-center gap-2 shrink-0">
+                <Star className="w-4 h-4 fill-[#F5BA41] text-[#F5BA41] shrink-0" />
                 <span className="whitespace-nowrap">
-                  {language === "ar" ? "★ 4.9 أكثر من 244 ألف تقييم" : "★ 4.9 244K reviews"}
+                  {isAr ? "4.9 تقييم ممتاز عبر جوجل" : "4.9+ Rated on Google"}
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <Check className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-emerald-400 shrink-0" />
-                <span className="whitespace-nowrap">{language === "ar" ? "إلغاء مجاني" : "Free cancellation"}</span>
+              <div className="flex items-center gap-2 shrink-0">
+                <Check className="w-4 h-4 text-[#38A9E6] shrink-0" />
+                <span className="whitespace-nowrap">
+                  {isAr ? "إلغاء مرن ومجاني" : "Free flexible cancellation"}
+                </span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <Check className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-cyan-400 shrink-0" />
-                <span className="whitespace-nowrap">{language === "ar" ? "تأكيد فوري" : "Instant confirm"}</span>
+              <div className="flex items-center gap-2 shrink-0">
+                <Check className="w-4 h-4 text-[#F5BA41] shrink-0" />
+                <span className="whitespace-nowrap">
+                  {isAr ? "مرشدون مرخصون في الدوحة" : "Licensed Doha guides"}
+                </span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <Check className="w-4 h-4 text-[#38A9E6] shrink-0" />
+                <span className="whitespace-nowrap">
+                  {isAr ? "تأكيد فوري للحجز" : "Instant confirmation"}
+                </span>
               </div>
             </div>
           </div>
         </section>
 
         {/* ==============================================================
-            SECTION 2: BROWSE BY CATEGORY
+            SECTION 2: EXPLORE BY CATEGORY (CLEAN 6-TILE STRIP)
             ============================================================== */}
-        <section className="bg-[#FAFBFC] py-12 lg:py-16 border-b border-gray-100">
+        <section className="bg-[#FAFBFC] py-12 lg:py-16 border-b border-slate-200/80">
           <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 space-y-6">
-            <div>
-              <p className="t-eyebrow text-[#0097CA] mb-1.5">
-                {language === "ar" ? "من أين تبدأ" : "WHERE TO START"}
-              </p>
-              <h2 className="t-section-title text-xl sm:text-2xl font-bold text-black">
-                {language === "ar" ? "تصفح حسب الفئة" : "Browse by category"}
-              </h2>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <div className="inline-flex items-center gap-2 mb-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#F5BA41]" />
+                  <p className="t-eyebrow text-[#0097CA]">
+                    {isAr ? "ابدأ استكشافك" : "START YOUR JOURNEY"}
+                  </p>
+                </div>
+                <h2 className="t-section-title text-xl sm:text-2xl lg:text-[26px] font-bold text-[#1D264B]">
+                  {isAr ? "تصفح حسب نوع التجربة" : "Explore Qatar by category"}
+                </h2>
+              </div>
+              <Link
+                href="/experiences"
+                className="text-xs sm:text-sm font-bold text-[#0097CA] hover:text-[#1D264B] inline-flex items-center gap-1 transition-colors"
+              >
+                <span>{isAr ? "جميع التجارب (27)" : "Browse all 27 experiences"}</span>
+                <span>→</span>
+              </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4 lg:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 lg:gap-5">
               {CATEGORIES.map((cat) => (
                 <Link
                   key={cat.id}
-                  href={`/experiences?category=${cat.id}`}
-                  className="group flex flex-col items-center cursor-pointer"
+                  href={cat.href}
+                  className="group flex flex-col rounded-2xl bg-white p-2.5 border border-slate-200/80 shadow-xs hover:shadow-lg hover:border-[#38A9E6]/60 hover:-translate-y-0.5 transition-all duration-300"
                 >
-                  <div className="relative w-full aspect-square rounded-[20px] overflow-hidden bg-gray-100 border border-gray-200/80 shadow-xs group-hover:shadow-lg transition-all duration-300">
+                  <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-slate-100">
                     <Image
                       src={cat.image}
                       alt={cat.name}
                       fill
                       sizes="(min-width: 1024px) 16vw, (min-width: 640px) 30vw, 45vw"
-                      className="object-cover group-hover:scale-106 transition-transform duration-500 ease-out"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#131B3A]/40 via-transparent to-transparent" />
                   </div>
-                  <span className="mt-2.5 text-xs sm:text-[13px] font-bold text-black group-hover:text-[#0097CA] transition-colors text-center">
-                    {language === "ar" ? cat.nameAr : cat.name}
-                  </span>
+                  <div className="pt-2.5 px-1 pb-0.5">
+                    <div className="text-xs sm:text-[13px] font-bold text-[#1D264B] group-hover:text-[#0097CA] transition-colors">
+                      {isAr ? cat.nameAr : cat.name}
+                    </div>
+                    <div className="text-[11px] text-slate-500 mt-0.5 truncate">
+                      {isAr ? cat.subtitleAr : cat.subtitle}
+                    </div>
+                  </div>
                 </Link>
               ))}
             </div>
@@ -453,122 +418,118 @@ export default function HomePage() {
         </section>
 
         {/* ==============================================================
-            SECTION 3: WHERE TO, FIRST? (BY DESTINATION FILTER & 4 CARDS)
+            SECTION 3: CURATED EXPERIENCES (SINGLE TABBED SHOWCASE)
             ============================================================== */}
-        <section className="bg-white py-12 lg:py-16 border-b border-gray-100">
-          <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 space-y-6">
-            {/* Header with Title and View All Link */}
-            <div className="flex items-end justify-between gap-4">
+        <section className="bg-white py-14 lg:py-20 border-b border-slate-200/80">
+          <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 space-y-7">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <p className="t-eyebrow text-[#0097CA] mb-1.5">
-                  {language === "ar" ? "حسب الوجهة" : "BY DESTINATION"}
-                </p>
-                <h2 className="t-section-title text-xl sm:text-2xl font-bold text-black">
-                  {language === "ar" ? "إلى أين، أولاً؟" : "Where to, first?"}
+                <div className="inline-flex items-center gap-2 mb-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#38A9E6]" />
+                  <p className="t-eyebrow text-[#0097CA]">
+                    {isAr ? "اختياراتنا المميزة" : "CURATED IN QATAR"}
+                  </p>
+                </div>
+                <h2 className="t-section-title text-xl sm:text-2xl lg:text-[28px] font-bold text-[#1D264B]">
+                  {isAr ? "أكثر الجولات طلباً في الدوحة" : "Handpicked Qatar experiences"}
                 </h2>
               </div>
+
               <Link
                 href="/experiences"
-                className="text-xs sm:text-sm font-bold text-[#0097CA] hover:text-[#007EA8] flex items-center gap-1 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EAF6FD] hover:bg-[#38A9E6] text-[#1D264B] hover:text-white text-xs font-bold transition-colors self-start md:self-auto"
               >
-                <span>{language === "ar" ? "عرض الكل" : "View all"}</span>
+                <span>{isAr ? "عرض جميع الباقات" : "View full catalog"}</span>
                 <span>→</span>
               </Link>
             </div>
 
-            {/* Destination Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-              {WHERE_TO_DESTINATIONS.map((d) => {
-                const isSelected = selectedWhereToDest.toLowerCase() === d.id.toLowerCase();
+            {/* Category Filter Tabs */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+              {CURATED_TABS.map((tab) => {
+                const isActive = activeTab === tab.id;
                 return (
                   <button
-                    key={d.id}
+                    key={tab.id}
                     type="button"
-                    onClick={() => setSelectedWhereToDest(d.id)}
+                    onClick={() => setActiveTab(tab.id)}
                     className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap border ${
-                      isSelected
-                        ? "bg-black text-white border-black shadow-xs"
-                        : "bg-gray-100/80 hover:bg-gray-200/80 text-black border-transparent"
+                      isActive
+                        ? "bg-[#1D264B] text-white border-[#1D264B] shadow-sm"
+                        : "bg-[#FAFBFC] hover:bg-[#EAF6FD] text-[#1D264B] border-slate-200"
                     }`}
                   >
-                    {language === "ar" ? d.labelAr : d.label}
+                    {isAr ? tab.labelAr : tab.label}
                   </button>
                 );
               })}
             </div>
 
-            {/* 4 Cards Responsive Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
-              {whereToTours.map((tour) => (
+            {/* Clean 4-Card Row */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {curatedTours.map((tour) => (
                 <Link
                   key={tour.id}
                   href={`/experiences/${tour.slug}`}
-                  className="group bg-white rounded-2xl overflow-hidden border border-[#E5E9EE] shadow-xs hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between cursor-pointer"
+                  className="group bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-xs hover:shadow-xl hover:border-[#38A9E6]/60 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
-                    {/* Image with badges */}
-                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-gray-100">
+                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-slate-100">
                       <Image
-                        src={tour.image}
+                        src={getHomepageTourImage(tour)}
                         alt={tour.title}
                         fill
                         sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover group-hover:scale-106 transition-transform duration-500"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      {tour.savePercent > 0 && (
-                        <div className="absolute top-2.5 left-2.5 rtl:left-auto rtl:right-2.5 z-10">
-                          <span className="bg-[#DC2626] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
-                            Save {tour.savePercent}%
+                      {tour.bestseller && (
+                        <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3 z-10">
+                          <span className="bg-[#F5BA41] text-[#131B3A] text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-full shadow-xs">
+                            {isAr ? "الأكثر مبيعاً" : "Bestseller"}
                           </span>
                         </div>
                       )}
                     </div>
 
-                    {/* Card Body */}
                     <div className="p-4 space-y-2">
                       <div className="text-[11px] font-bold uppercase tracking-wider text-[#0097CA]">
-                        {language === "ar" && tour.destinationAr ? tour.destinationAr : tour.destination}{" "}
-                        ·{" "}
-                        <span className="text-[#808283] font-normal">
-                          {tour.duration}
-                        </span>
+                        {isAr && tour.categoryAr ? tour.categoryAr : tour.category} ·{" "}
+                        <span className="text-slate-500 font-medium">{tour.duration}</span>
                       </div>
 
-                      <h3 className="text-[13.5px] font-semibold text-black group-hover:text-[#0097CA] transition-colors leading-snug line-clamp-2 min-h-[38px]">
-                        {language === "ar" && tour.titleAr ? tour.titleAr : tour.title}
+                      <h3 className="text-[14px] font-semibold text-[#1D264B] group-hover:text-[#0097CA] transition-colors leading-snug line-clamp-2 min-h-[40px]">
+                        {isAr && tour.titleAr ? tour.titleAr : tour.title}
                       </h3>
 
-                      {/* Rating */}
-                      <div className="flex items-center gap-1 text-[11px] pt-0.5">
-                        <Star className="w-3.5 h-3.5 fill-[#0097CA] text-[#0097CA]" />
-                        <span className="font-bold text-black">{tour.rating}</span>
-                        <span className="text-[#808283]">
+                      <div className="flex items-center gap-1.5 text-xs pt-0.5">
+                        <Star className="w-3.5 h-3.5 fill-[#F5BA41] text-[#F5BA41]" />
+                        <span className="font-bold text-[#1D264B]">{tour.rating}</span>
+                        <span className="text-slate-500">
                           ({tour.reviews.toLocaleString()})
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  {/* Price & CTA */}
-                  <div className="p-4 pt-2 border-t border-gray-100 flex items-baseline justify-between mt-2">
+                  <div className="p-4 pt-3 border-t border-slate-100 flex items-baseline justify-between">
                     <div>
-                      <span className="text-[10px] text-[#808283] block leading-none">
-                        {language === "ar" ? "يبدأ من" : "From"}
+                      <span className="text-[10px] text-slate-500 block leading-none">
+                        {isAr ? "يبدأ من" : "From"}
                       </span>
-                      <div className="flex items-baseline gap-1.5 mt-0.5">
-                        <span className="text-base font-bold text-black">
+                      <div className="flex items-baseline gap-1.5 mt-1">
+                        <span className="text-base font-bold text-[#1D264B]">
                           {formatPrice(tour.price)}
                         </span>
                         {tour.originalPrice && (
-                          <span className="text-[11px] text-[#808283] line-through">
+                          <span className="text-[11px] text-slate-400 line-through">
                             {formatPrice(tour.originalPrice)}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <span className="text-xs font-bold text-[#0097CA] group-hover:text-[#007EA8] flex items-center gap-0.5 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform">
-                      <span>{language === "ar" ? "عرض" : "View"}</span>
+                    <span className="text-xs font-bold text-[#0097CA] group-hover:text-[#1D264B] inline-flex items-center gap-1 transition-colors">
+                      <span>{isAr ? "التفاصيل" : "Explore"}</span>
                       <span>→</span>
                     </span>
                   </div>
@@ -579,549 +540,335 @@ export default function HomePage() {
         </section>
 
         {/* ==============================================================
-            FEATURED: QATAR CITY TOURS & EXPERIENCES CATALOG SECTION
+            SECTION 4: WHO WE ARE — THE GOTT QATAR STORY & TRUST
             ============================================================== */}
-        <QatarCityCatalogSection className="bg-[#0b0e14] border-t border-white/10" />
-
-        {/* ==============================================================
-            FEATURED: MUSEUM & CULTURAL TOURS CATALOG SECTION
-            ============================================================== */}
-        <MuseumCulturalCatalogSection className="bg-[#0b0e14] border-t border-white/10" />
-
-        {/* ==============================================================
-            FEATURED: COMBO TOURS & PACKAGES CATALOG SECTION
-            ============================================================== */}
-        <ComboToursCatalogSection className="bg-[#0b0e14] border-t border-white/10" />
-
-        {/* ==============================================================
-            FEATURED: BEYOND DOHA TOURS CATALOG SECTION
-            ============================================================== */}
-        <BeyondDohaCatalogSection className="bg-[#0b0e14] border-t border-white/10" />
-
-        {/* ==============================================================
-            FEATURED: ADVENTURE & WATER PARK TOURS CATALOG SECTION
-            ============================================================== */}
-        <AdventureWaterparkCatalogSection className="bg-[#0b0e14] border-t border-white/10" />
-
-        {/* ==============================================================
-            FEATURED: DESERT SAFARI TOURS CATALOG SECTION
-            ============================================================== */}
-        <DesertSafariCatalogSection className="bg-[#0b0e14] border-y border-white/10" />
-
-        {/* ==============================================================
-            SECTION 4: WATCH FIRST, THEN BOOK (5 VIDEO REEL CARDS)
-            ============================================================== */}
-        <section className="bg-[#071622] py-16 lg:py-20 text-white overflow-hidden">
-          <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 space-y-8">
-            <div>
-              <p className="t-eyebrow text-cyan-300 mb-1.5 tracking-wider">
-                {language === "ar" ? "شاهد أولاً، ثم احجز" : "WATCH FIRST, THEN BOOK"}
-              </p>
-              <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-bold text-white tracking-tight">
-                {language === "ar"
-                  ? "شاهد ما ستخوضه في تجربتك."
-                  : "See what you’re signing up for."}
-              </h2>
-            </div>
-
-            {/* 5 Vertical Story Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-5">
-              {VIDEO_REELS.map((reel) => (
-                <Link
-                  key={reel.id}
-                  href={reel.href}
-                  className="group relative rounded-2xl overflow-hidden aspect-[9/15] bg-[#0E283C] shadow-2xl border border-white/10 flex flex-col justify-end p-4 transition-transform duration-300 hover:-translate-y-1 cursor-pointer block"
-                >
-                  {/* Poster Image */}
-                  <Image
-                    src={reel.poster}
-                    alt={reel.title}
-                    fill
-                    sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                  />
-
-                  {/* Gradient Vignette */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/15" />
-
-                  {/* Circular Play Button Center */}
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/35 group-hover:scale-110 group-hover:bg-white group-hover:text-black transition-all shadow-lg">
-                      <Play className="w-5 h-5 fill-current ml-0.5" />
-                    </div>
-                  </div>
-
-                  {/* Card Bottom CTA */}
-                  <div className="relative z-10 space-y-2">
-                    <p className="text-xs font-semibold text-white/95 line-clamp-1 drop-shadow-sm">
-                      {language === "ar" ? reel.titleAr : reel.title}
+        <section className="bg-[#F4F8FB] py-16 lg:py-24 border-b border-slate-200/80">
+          <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-14 items-center">
+              {/* Left: Brand Narrative */}
+              <div className="space-y-6">
+                <div className="space-y-2.5">
+                  <div className="inline-flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#F5BA41]" />
+                    <p className="t-eyebrow text-[#0097CA] tracking-wider">
+                      {isAr ? "قصتنا في قطر" : "WHO WE ARE · GOTT QATAR"}
                     </p>
-                    <span className="block text-center w-full py-2.5 rounded-full bg-white group-hover:bg-cyan-50 text-[#071622] text-xs font-bold transition-all shadow-md">
-                      {language === "ar" ? "احجز هذه التجربة" : "Book this experience"}
-                    </span>
                   </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+                  <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#1D264B] leading-tight tracking-tight">
+                    {isAr
+                      ? "ضيافة قطرية أصيلة وتخطيط دقيق منذ عام 2010."
+                      : "More than bookings — a Doha team crafting memorable journeys since 2010."}
+                  </h2>
+                </div>
 
-        {/* ==============================================================
-            SECTION 5: WHERE WE GO (5 DESTINATION CARDS)
-            ============================================================== */}
-        <section className="bg-[#FAFBFC] py-14 lg:py-20 border-b border-gray-100">
-          <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 space-y-6">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <h2 className="t-section-title text-xl sm:text-2xl font-bold text-black">
-                  {language === "ar" ? "أين نذهب" : "Where we go"}
-                </h2>
-                <p className="text-xs sm:text-sm text-gray-500 mt-1">
-                  {language === "ar"
-                    ? "وجهات متميزة. مئات الطرق لتجربتها."
-                    : "Five destinations. Hundreds of ways to experience them."}
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  {isAr
+                    ? "جَوّ قطر (Go for Organizing Tourist Trips) ليست مجرد منصة حجز عادية. نحن فريق محلي متكامل نصمم المسارات، ندرب المرشدين والسائقين، ونشرف على أدق تفاصيل رحلتك من الاستقبال وحتى العودة."
+                    : "Gott Qatar (Go for Organizing Tourist Trips) is built on genuine Arabian hospitality. Rather than listing anonymous third-party tickets, our Doha-based team operates routes directly, briefs every guide, and stays with you from hotel pickup to drop-off."}
                 </p>
-              </div>
-              <Link
-                href="/experiences"
-                className="text-xs sm:text-sm font-bold text-[#0097CA] hover:text-[#007EA8] flex items-center gap-1 transition-colors"
-              >
-                <span>{language === "ar" ? "عرض الكل" : "View all"}</span>
-                <span>→</span>
-              </Link>
-            </div>
 
-            {/* 5 Destination Showcase Cards */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-              {WHERE_WE_GO_DESTINATIONS.map((dest) => (
-                <Link
-                  key={dest.id}
-                  href={`/destinations/${dest.slug}`}
-                  className="group flex flex-col no-underline cursor-pointer"
-                >
-                  <div className="relative rounded-[20px] overflow-hidden aspect-[3/4] mb-2.5 shadow-sm group-hover:shadow-xl transition-all duration-300 border border-gray-200/80">
+                {/* 3 Brand Pillars */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                  <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-1.5">
+                    <div className="w-8 h-8 rounded-lg bg-[#EAF6FD] text-[#0097CA] flex items-center justify-center">
+                      <Compass className="w-4 h-4" />
+                    </div>
+                    <strong className="block text-xs font-bold text-[#1D264B]">
+                      {isAr ? "خبرة محلية منذ 2010" : "Doha-Based Since 2010"}
+                    </strong>
+                    <p className="text-[11px] text-slate-500 leading-snug">
+                      {isAr
+                        ? "تخطيط مباشر من قلب الدوحة."
+                        : "Routes run by our own local operations team."}
+                    </p>
+                  </div>
+
+                  <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-1.5">
+                    <div className="w-8 h-8 rounded-lg bg-[#FEF8E8] text-[#D99B16] flex items-center justify-center">
+                      <ShieldCheck className="w-4 h-4" />
+                    </div>
+                    <strong className="block text-xs font-bold text-[#1D264B]">
+                      {isAr ? "مرشدون وسيارات معتمدة" : "Licensed Guides & 4x4"}
+                    </strong>
+                    <p className="text-[11px] text-slate-500 leading-snug">
+                      {isAr
+                        ? "أمان وراحة تامة في كل جولة."
+                        : "Vetted desert drivers and certified guides."}
+                    </p>
+                  </div>
+
+                  <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-1.5">
+                    <div className="w-8 h-8 rounded-lg bg-[#EAF6FD] text-[#0097CA] flex items-center justify-center">
+                      <Users className="w-4 h-4" />
+                    </div>
+                    <strong className="block text-xs font-bold text-[#1D264B]">
+                      {isAr ? "دعم شخصي مستمر" : "Personal Guest Support"}
+                    </strong>
+                    <p className="text-[11px] text-slate-500 leading-snug">
+                      {isAr
+                        ? "تواصل مباشر وسريع قبل وأثناء الرحلة."
+                        : "Direct WhatsApp & phone support anytime."}
+                    </p>
+                  </div>
+                </div>
+
+                {/* CTA + Stats Row */}
+                <div className="flex flex-wrap items-center gap-5 pt-2">
+                  <Link
+                    href="/about"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1D264B] hover:bg-[#131B3A] text-white text-xs sm:text-sm font-bold shadow-md transition-all"
+                  >
+                    <span>{isAr ? "تعرّف على جوّ قطر" : "Read our story"}</span>
+                    <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                  </Link>
+
+                  <div className="flex items-center gap-5 text-xs">
+                    <div>
+                      <span className="block text-lg font-extrabold text-[#1D264B] leading-none">
+                        15+
+                      </span>
+                      <span className="text-[11px] text-slate-500">
+                        {isAr ? "سنوات خبرة" : "Years in Qatar"}
+                      </span>
+                    </div>
+                    <div className="h-7 w-px bg-slate-300" />
+                    <div>
+                      <span className="block text-lg font-extrabold text-[#0097CA] leading-none">
+                        50K+
+                      </span>
+                      <span className="text-[11px] text-slate-500">
+                        {isAr ? "مسافر سعيد" : "Happy travelers"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: Clean 2-Image Visual Collage */}
+              <div className="grid grid-cols-2 gap-4 items-center">
+                <div className="space-y-4">
+                  <div className="relative rounded-2xl overflow-hidden aspect-[4/5] shadow-lg border border-white">
                     <Image
-                      src={dest.image}
-                      alt={dest.name}
+                      src="/images/desert_safari_halfday.jpg"
+                      alt="Gott Qatar 4x4 Land Cruiser on Sealine Desert Dunes"
                       fill
-                      sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
-                      className="object-cover group-hover:scale-106 transition-transform duration-500"
+                      sizes="(min-width: 1024px) 24vw, 45vw"
+                      className="object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
-                    <div className="absolute bottom-0 inset-x-0 p-3 sm:p-3.5 text-white">
-                      <div className="text-sm sm:text-base font-bold leading-tight">
-                        {language === "ar" ? dest.nameAr : dest.name}
+                  </div>
+                  <div className="rounded-2xl bg-[#1D264B] text-white p-4 shadow-md flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#F5BA41] text-[#131B3A] font-extrabold text-sm flex items-center justify-center shrink-0">
+                      4.95
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold">
+                        {isAr ? "تقييم ممتاز" : "Top Guest Rated"}
                       </div>
-                      <div className="text-[11px] text-white/70 mt-0.5">
-                        {language === "ar" ? dest.experienceCountAr : dest.experienceCount}
+                      <div className="text-[11px] text-white/75">
+                        {isAr ? "عبر رحلات قطر" : "Across Doha & Inland Sea"}
                       </div>
                     </div>
                   </div>
-                  <p className="text-[11.5px] text-gray-500 leading-snug line-clamp-1">
-                    {language === "ar" ? dest.taglineAr : dest.tagline}
-                  </p>
-                </Link>
-              ))}
+                </div>
+
+                <div className="space-y-4 pt-6">
+                  <div className="rounded-2xl bg-white p-4 border border-slate-200/80 shadow-sm flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-[#EAF6FD] text-[#0097CA] flex items-center justify-center shrink-0">
+                      <Clock className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-[#1D264B]">
+                        {isAr ? "انطلاق يومي" : "Daily Departures"}
+                      </div>
+                      <div className="text-[11px] text-slate-500">
+                        {isAr ? "توصيل من الفندق والمطار" : "Hotel & airport pickup"}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="relative rounded-2xl overflow-hidden aspect-[4/5] shadow-lg border border-white">
+                    <Image
+                      src="/images/tour_doha_express.jpg"
+                      alt="Souq Waqif Traditional Market with Doha West Bay Skyline"
+                      fill
+                      sizes="(min-width: 1024px) 24vw, 45vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
         {/* ==============================================================
-            SECTION 6: DESTINATION SPOTLIGHT (KHOR AL ADAID INLAND SEA)
+            SECTION 5: DESTINATION SPOTLIGHT — BRAND NAVY (#1D264B)
             ============================================================== */}
-        <section className="relative bg-[#091D2C] text-white py-14 lg:py-20 overflow-hidden">
-          {/* Subtle Silhouette Background */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
-            <Image
-              src="/images/hero_desert_safari.jpg"
-              alt="Qatar Inland Sea Dunes"
-              fill
-              className="object-cover object-center filter saturate-75"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#091D2C] via-[#091D2C]/80 to-[#091D2C]/90" />
-          </div>
+        <section className="relative bg-[#1D264B] text-white py-16 lg:py-22 overflow-hidden">
+          <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+              {/* Left Editorial Content */}
+              <div className="space-y-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15">
+                  <Sparkles className="w-3.5 h-3.5 text-[#F5BA41]" />
+                  <span className="t-eyebrow text-[#FAD375] tracking-wider">
+                    {isAr ? "وجهة قطر الأيقونية" : "QATAR SIGNATURE SPOTLIGHT"}
+                  </span>
+                </div>
 
-          <div className="relative z-10 max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-              {/* Left Column: Editorial Headline & Action */}
-              <div className="space-y-4">
-                <p className="t-eyebrow text-cyan-300 tracking-wider">
-                  {language === "ar" ? "تسليط الضوء على وجهة استثنائية" : "DESTINATION SPOTLIGHT"}
-                </p>
-                <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-white leading-[1.12] tracking-tight">
-                  {language === "ar"
-                    ? "خور العديد. حيث تعانق كثبان الصحراء مياه البحر."
-                    : "Khor Al Adaid. Where golden dunes meet the sea."}
+                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-white leading-[1.12] tracking-tight">
+                  {isAr
+                    ? "خور العديد: حيث تعانق كثبان الصحراء مياه البحر."
+                    : "Khor Al Adaid: Where golden dunes meet the sea."}
                 </h2>
-                <p className="text-sm sm:text-base text-white/85 max-w-xl font-normal leading-relaxed">
-                  {language === "ar"
-                    ? "أحد الأماكن النادرة في العالم المعترف بها من اليونسكو، انطلق في مغامرة دفع رباعي أصيلة مع مرشدينا المحليين المحترفين."
-                    : "One of the few places on earth where towering dunes plunge directly into turquoise waters. UNESCO recognized."}
+
+                <p className="text-sm sm:text-base text-white/80 max-w-xl leading-relaxed">
+                  {isAr
+                    ? "أحد الأماكن النادرة في العالم المعترف بها من اليونسكو. استمتع بقيادة الدفع الرباعي، التزلج على الرمال، وغروب الشمس الساحر مع الضيافة العربية."
+                    : "One of the rare places on earth recognized by UNESCO where desert dunes plunge straight into turquoise Gulf waters. Experience dune bashing, sandboarding, and authentic sunset hospitality."}
                 </p>
-                <div className="pt-2">
+
+                {/* Highlight Stats */}
+                <div className="grid grid-cols-3 gap-3 pt-1">
+                  <div className="bg-white/10 rounded-xl p-3.5 border border-white/15">
+                    <div className="text-xl font-extrabold text-[#F5BA41]">UNESCO</div>
+                    <p className="text-[11px] text-white/75 mt-0.5">
+                      {isAr ? "محمية طبيعية فريدة" : "Recognized Reserve"}
+                    </p>
+                  </div>
+                  <div className="bg-white/10 rounded-xl p-3.5 border border-white/15">
+                    <div className="text-xl font-extrabold text-[#38A9E6]">4x4</div>
+                    <p className="text-[11px] text-white/75 mt-0.5">
+                      {isAr ? "سائقون محترفون" : "Expert Desert Fleet"}
+                    </p>
+                  </div>
+                  <div className="bg-white/10 rounded-xl p-3.5 border border-white/15">
+                    <div className="text-xl font-extrabold text-white">4–8h</div>
+                    <p className="text-[11px] text-white/75 mt-0.5">
+                      {isAr ? "خيارات مرنة" : "Flexible Schedules"}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-2 flex flex-wrap items-center gap-3">
                   <Link
                     href="/experiences/half-day-desert-safari-inland-sea-qatar"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-gray-100 text-black text-xs sm:text-sm font-bold shadow-lg transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F5BA41] hover:bg-[#eab035] text-[#131B3A] text-xs sm:text-sm font-extrabold shadow-lg transition-all"
                   >
-                    <span>{language === "ar" ? "استكشف رحلات السفاري" : "Explore Inland Sea Safari"}</span>
+                    <span>{isAr ? "احجز سفاري خور العديد" : "Explore Inland Sea Safari"}</span>
                     <span>→</span>
+                  </Link>
+                  <Link
+                    href="/experiences?category=Desert"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs sm:text-sm font-semibold transition-all"
+                  >
+                    <span>{isAr ? "جميع رحلات الصحراء" : "All desert tours"}</span>
                   </Link>
                 </div>
               </div>
 
-              {/* Right Column: 2x2 Stat Widgets */}
-              <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/15">
-                  <div className="text-2xl sm:text-3xl font-extrabold text-white">100%</div>
-                  <p className="text-[11px] sm:text-xs text-white/75 mt-1 leading-snug">
-                    {language === "ar" ? "طبيعة بكر معترف بها عالمياً" : "Untouched UNESCO recognized nature"}
-                  </p>
-                </div>
-
-                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/15">
-                  <div className="text-2xl sm:text-3xl font-extrabold text-white">4x4</div>
-                  <p className="text-[11px] sm:text-xs text-white/75 mt-1 leading-snug">
-                    {language === "ar" ? "سائقون محترفون ومركبات حديثة" : "Expert licensed 4x4 desert drivers"}
-                  </p>
-                </div>
-
-                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/15">
-                  <div className="text-2xl sm:text-3xl font-extrabold text-white">27</div>
-                  <p className="text-[11px] sm:text-xs text-white/75 mt-1 leading-snug">
-                    {language === "ar" ? "جولات قطر المنسقة رسمياً" : "Official curated Qatar tours"}
-                  </p>
-                </div>
-
-                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/15">
-                  <div className="text-2xl sm:text-3xl font-extrabold text-amber-300">★ 4.95</div>
-                  <p className="text-[11px] sm:text-xs text-white/75 mt-1 leading-snug">
-                    {language === "ar" ? "أكثر من 50,000 مسافر راضٍ" : "50,000+ satisfied adventurers"}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Dot Pagination */}
-            <div className="mt-8 flex items-center justify-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-white/40" />
-              <span className="w-6 h-1.5 rounded-full bg-cyan-300" />
-              <span className="w-2 h-2 rounded-full bg-white/40" />
-            </div>
-          </div>
-        </section>
-
-        {/* ==============================================================
-            SECTION 7: THE GOTT QATAR STANDARD (SMALL DETAILS)
-            ============================================================== */}
-        <section className="bg-white py-16 lg:py-24 border-b border-gray-100">
-          <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10">
-            <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
-              {/* Left Column: Narrative and 3 Pillars */}
-              <div className="space-y-6">
-                <div>
-                  <p className="t-eyebrow text-[#0097CA] mb-2 tracking-wider">
-                    {language === "ar" ? "معايير جوّ قطر العالية" : "THE GOTT QATAR STANDARD"}
-                  </p>
-                  <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-black leading-tight tracking-tight">
-                    {language === "ar"
-                      ? "تفاصيل دقيقة، يخطط لها من يديرون الرحلة بأنفسهم."
-                      : "Small details, planned by people who actually run the trip."}
-                  </h2>
-                </div>
-
-                <p className="text-sm sm:text-base text-black/75 leading-relaxed">
-                  {language === "ar"
-                    ? "نحرص على دقة التجربة وقرب فريق الإرشاد ووضوح التنسيق من لحظة الحجز وحتى الاستقبال. لتشعر بأنك ضيف مرحب به في كل خطوة."
-                    : "We keep the catalogue tight, the guide teams close, and the handoff clear from booking to pickup. The result feels less like buying a ticket and more like being expected."}
-                </p>
-
-                {/* 3 Pillars */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-gray-200">
-                  <div className="space-y-1">
-                    <strong className="block text-xs sm:text-[13px] font-bold text-black">
-                      {language === "ar" ? "مسارات منتقاة" : "Curated routes"}
-                    </strong>
-                    <p className="text-[11px] sm:text-xs text-gray-500 leading-snug">
-                      {language === "ar"
-                        ? "لا مسارات مجهولة؛ لكل تجربة مسؤول محلي موثوق."
-                        : "No anonymous inventory. Every experience has a local owner."}
-                    </p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <strong className="block text-xs sm:text-[13px] font-bold text-black">
-                      {language === "ar" ? "لوجستيات واضحة" : "Clear logistics"}
-                    </strong>
-                    <p className="text-[11px] sm:text-xs text-gray-500 leading-snug">
-                      {language === "ar"
-                        ? "مواعيد الاستقبال، التذاكر، وتعليمات المرشد مؤكدة سلفاً."
-                        : "Pickup windows, tickets, and guide notes are confirmed upfront."}
-                    </p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <strong className="block text-xs sm:text-[13px] font-bold text-black">
-                      {language === "ar" ? "توقيت مدروس" : "Guest-first timing"}
-                    </strong>
-                    <p className="text-[11px] sm:text-xs text-gray-500 leading-snug">
-                      {language === "ar"
-                        ? "أوقات الغروب، تجنب الزحام، والطقس تحدد الجدول بدقة."
-                        : "Sunset, crowds, weather, and pacing shape the schedule."}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Signature Media Card with Land Cruiser */}
-              <div className="relative rounded-3xl overflow-hidden aspect-[4/3] sm:aspect-[16/11] shadow-2xl border border-gray-200/80 bg-gray-100 group">
+              {/* Right Visual Card */}
+              <div className="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-2xl border border-white/15">
                 <Image
-                  src="/brand/signature-standard-poster.jpg"
-                  alt="Gott Qatar Safari Guide Team Briefing"
+                  src="/images/desert_safari_sunset.jpg"
+                  alt="Sunset hospitality on Qatar desert dunes overlooking Khor Al Adaid"
                   fill
-                  className="object-cover group-hover:scale-104 transition-transform duration-700"
+                  sizes="(min-width: 1024px) 46vw, 100vw"
+                  className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-
-                {/* Center Play Button */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-full bg-white/25 backdrop-blur-md flex items-center justify-center text-white border border-white/40 shadow-xl group-hover:scale-110 group-hover:bg-white group-hover:text-black transition-all">
-                    <Play className="w-6 h-6 fill-current ml-0.5" />
-                  </div>
-                </div>
-
-                {/* Bottom Pill Callout */}
-                <div className="absolute bottom-4 inset-x-4 bg-white/95 backdrop-blur-xl rounded-2xl p-3.5 sm:p-4 text-xs font-semibold text-black border border-gray-200/80 shadow-lg flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[#0097CA]/15 text-[#0097CA] flex items-center justify-center shrink-0 font-bold">
-                    ✓
-                  </div>
-                  <p className="text-[11.5px] sm:text-xs leading-snug text-black/85">
-                    {language === "ar"
-                      ? "فرق الإرشاد تتلقى إيجازاً كاملاً قبل كل رحلة لضمان أرقى معايير الخدمة."
-                      : "Guide teams are briefed before every departure. Routes, guest notes, and timing are reviewed before pickup."}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ==============================================================
-            SECTION 8: PICK A MOOD, WE'LL PICK THE TOUR (8 CARDS)
-            ============================================================== */}
-        <section className="bg-[#FAFBFC] py-16 lg:py-20 border-b border-gray-100">
-          <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 space-y-6">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <p className="t-eyebrow text-[#0097CA] mb-1.5">
-                  {language === "ar" ? "خصيصاً لك" : "FOR YOU"}
-                </p>
-                <h2 className="t-section-title text-xl sm:text-2xl font-bold text-black">
-                  {language === "ar" ? "اختر الأجواء، ودعنا ننتقي لك الجولة." : "Pick a mood, we’ll pick the tour."}
-                </h2>
-              </div>
-              <Link
-                href="/experiences"
-                className="text-xs sm:text-sm font-bold text-[#0097CA] hover:text-[#007EA8] flex items-center gap-1 transition-colors"
-              >
-                <span>{language === "ar" ? "عرض الكل" : "View all"}</span>
-                <span>→</span>
-              </Link>
-            </div>
-
-            {/* Mood Filter Chips */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-              {MOODS.map((mood) => {
-                const isSelected = selectedMood === mood.id;
-                return (
-                  <button
-                    key={mood.id}
-                    type="button"
-                    onClick={() => setSelectedMood(mood.id)}
-                    className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap border ${
-                      isSelected
-                        ? "bg-black text-white border-black shadow-xs"
-                        : "bg-white hover:bg-gray-100 text-black border-gray-200/80"
-                    }`}
-                  >
-                    {language === "ar" ? mood.labelAr : mood.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* 8 Tour Cards (2 Rows of 4 Columns) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
-              {moodTours.map((tour) => (
-                <Link
-                  key={tour.id}
-                  href={`/experiences/${tour.slug}`}
-                  className="group bg-white rounded-2xl overflow-hidden border border-[#E5E9EE] shadow-xs hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between cursor-pointer"
-                >
-                  <div>
-                    {/* Image with badges */}
-                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-gray-100">
-                      <Image
-                        src={tour.image}
-                        alt={tour.title}
-                        fill
-                        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover group-hover:scale-106 transition-transform duration-500"
-                      />
-                      {tour.savePercent > 0 && (
-                        <div className="absolute top-2.5 left-2.5 rtl:left-auto rtl:right-2.5 z-10">
-                          <span className="bg-[#DC2626] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
-                            Save {tour.savePercent}%
-                          </span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Card Body */}
-                    <div className="p-4 space-y-2">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#0097CA]">
-                        {language === "ar" && tour.destinationAr ? tour.destinationAr : tour.destination}{" "}
-                        ·{" "}
-                        <span className="text-[#808283] font-normal">
-                          {tour.duration}
-                        </span>
-                      </div>
-
-                      <h3 className="text-[13.5px] font-semibold text-black group-hover:text-[#0097CA] transition-colors leading-snug line-clamp-2 min-h-[38px]">
-                        {language === "ar" && tour.titleAr ? tour.titleAr : tour.title}
-                      </h3>
-
-                      {/* Rating */}
-                      <div className="flex items-center gap-1 text-[11px] pt-0.5">
-                        <Star className="w-3.5 h-3.5 fill-[#0097CA] text-[#0097CA]" />
-                        <span className="font-bold text-black">{tour.rating}</span>
-                        <span className="text-[#808283]">
-                          ({tour.reviews.toLocaleString()})
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Price & CTA */}
-                  <div className="p-4 pt-2 border-t border-gray-100 flex items-baseline justify-between mt-2">
-                    <div>
-                      <span className="text-[10px] text-[#808283] block leading-none">
-                        {language === "ar" ? "يبدأ من" : "From"}
-                      </span>
-                      <div className="flex items-baseline gap-1.5 mt-0.5">
-                        <span className="text-base font-bold text-black">
-                          {formatPrice(tour.price)}
-                        </span>
-                        {tour.originalPrice && (
-                          <span className="text-[11px] text-[#808283] line-through">
-                            {formatPrice(tour.originalPrice)}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <span className="text-xs font-bold text-[#0097CA] group-hover:text-[#007EA8] flex items-center gap-0.5 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform">
-                      <span>{language === "ar" ? "عرض" : "View"}</span>
-                      <span>→</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#131B3A]/75 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 bg-[#131B3A]/85 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <MapPin className="w-4 h-4 text-[#F5BA41] shrink-0" />
+                    <span className="text-xs font-semibold text-white">
+                      {isAr ? "سيلين وخور العديد، جنوب قطر" : "Sealine & Khor Al Adaid, South Qatar"}
                     </span>
                   </div>
-                </Link>
-              ))}
+                  <span className="text-[11px] font-bold text-[#38A9E6] whitespace-nowrap">
+                    {isAr ? "جولات يومية" : "Daily Tours"}
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
         {/* ==============================================================
-            SECTION 9: MULTI-DAY JOURNEYS (3 CARDS)
+            SECTION 6: SIGNATURE & MULTI-DAY ESCAPES (3 CARDS)
             ============================================================== */}
-        <section className="bg-white py-16 lg:py-20 border-b border-gray-100">
+        <section className="bg-[#FAFBFC] py-14 lg:py-20 border-b border-slate-200/80">
           <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 space-y-6">
-            <div className="flex items-end justify-between gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <h2 className="t-section-title text-xl sm:text-2xl font-bold text-black">
-                  {language === "ar" ? "رحلات متعددة الأيام" : "Multi-day journeys"}
+                <div className="inline-flex items-center gap-2 mb-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#38A9E6]" />
+                  <p className="t-eyebrow text-[#0097CA]">
+                    {isAr ? "رحلات متكاملة" : "EXTENDED & PRIVATE ESCAPES"}
+                  </p>
+                </div>
+                <h2 className="t-section-title text-xl sm:text-2xl lg:text-[26px] font-bold text-[#1D264B]">
+                  {isAr ? "تجارب مختارة ليوم كامل أو مبيت" : "Signature day & overnight escapes"}
                 </h2>
-                <p className="text-xs sm:text-sm text-gray-500 mt-1">
-                  {language === "ar"
-                    ? "رحلات غامرة وممتدة تشمل التخييم في الصحراء والرحلات البحرية في قطر."
-                    : "Immersive desert safaris, coastal journeys, and extended tours across Qatar."}
-                </p>
               </div>
               <Link
                 href="/multiday"
-                className="text-xs sm:text-sm font-bold text-[#0097CA] hover:text-[#007EA8] flex items-center gap-1 transition-colors"
+                className="text-xs sm:text-sm font-bold text-[#0097CA] hover:text-[#1D264B] flex items-center gap-1 transition-colors"
               >
-                <span>{language === "ar" ? "عرض الكل" : "View all"}</span>
+                <span>{isAr ? "عرض الرحلات المتعددة" : "View multi-day tours"}</span>
                 <span>→</span>
               </Link>
             </div>
 
-            {/* 3 Multi-day Cards Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {MULTIDAY_JOURNEYS.map((item) => (
+              {SIGNATURE_ESCAPES.map((item) => (
                 <Link
                   key={item.id}
                   href={`/experiences/${item.slug}`}
-                  className="group bg-white rounded-2xl overflow-hidden border border-[#E5E9EE] shadow-xs hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between cursor-pointer"
+                  className="group bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-xs hover:shadow-xl hover:border-[#38A9E6]/60 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
-                    {/* Image with MULTI-DAY & Date Pill */}
-                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-gray-100">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                       <Image
                         src={item.image}
                         alt={item.title}
                         fill
                         sizes="(min-width: 1024px) 33vw, 100vw"
-                        className="object-cover group-hover:scale-106 transition-transform duration-500"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      {/* Top Left Badge */}
-                      <div className="absolute top-2.5 left-2.5 rtl:left-auto rtl:right-2.5 z-10">
-                        <span className="bg-black/80 backdrop-blur-xs text-white text-[9.5px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow-xs">
-                          FEATURED
-                        </span>
-                      </div>
-                      {/* Bottom Date Pill */}
-                      <div className="absolute bottom-2.5 left-2.5 rtl:left-auto rtl:right-2.5 z-10">
-                        <span className="bg-white/95 backdrop-blur-xs text-black text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
-                          {language === "ar" ? item.nextDateAr : item.nextDate}
+                      <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3 z-10">
+                        <span className="bg-[#131B3A]/90 backdrop-blur-xs text-[#F5BA41] text-[10px] font-extrabold uppercase px-3 py-1 rounded-full border border-white/15">
+                          {isAr ? item.badgeAr : item.badge}
                         </span>
                       </div>
                     </div>
 
-                    {/* Card Body */}
-                    <div className="p-4 space-y-2">
+                    <div className="p-5 space-y-2">
                       <div className="text-[11px] font-bold uppercase tracking-wider text-[#0097CA]">
-                        {language === "ar" ? item.destinationAr : item.destination}
+                        {isAr ? item.destinationAr : item.destination}
                       </div>
-
-                      <h3 className="text-sm sm:text-base font-semibold text-black group-hover:text-[#0097CA] transition-colors leading-snug line-clamp-2 min-h-[44px]">
-                        {language === "ar" ? item.titleAr : item.title}
+                      <h3 className="text-base font-bold text-[#1D264B] group-hover:text-[#0097CA] transition-colors leading-snug line-clamp-2 min-h-[44px]">
+                        {isAr ? item.titleAr : item.title}
                       </h3>
-
-                      <div className="flex items-center gap-1 text-[11px] pt-0.5">
-                        <Star className="w-3.5 h-3.5 fill-[#0097CA] text-[#0097CA]" />
-                        <span className="font-bold text-black">{item.rating}</span>
-                        <span className="text-[#808283]">
+                      <div className="flex items-center gap-1.5 text-xs pt-0.5">
+                        <Star className="w-3.5 h-3.5 fill-[#F5BA41] text-[#F5BA41]" />
+                        <span className="font-bold text-[#1D264B]">{item.rating}</span>
+                        <span className="text-slate-500">
                           ({item.reviews.toLocaleString()})
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  {/* Price & CTA */}
-                  <div className="p-4 pt-2 border-t border-gray-100 flex items-baseline justify-between mt-2">
+                  <div className="px-5 py-3.5 border-t border-slate-100 flex items-baseline justify-between">
                     <div>
-                      <span className="text-[10px] text-[#808283] block leading-none">
-                        {language === "ar" ? "يبدأ من" : "From"}
+                      <span className="text-[10px] text-slate-500 block leading-none">
+                        {isAr ? "يبدأ من" : "From"}
                       </span>
-                      <div className="flex items-baseline gap-1.5 mt-0.5">
-                        <span className="text-base font-bold text-black">
-                          {formatPrice(item.price)}
-                        </span>
-                      </div>
+                      <span className="text-base font-bold text-[#1D264B] mt-1 block">
+                        {formatPrice(item.price)}
+                      </span>
                     </div>
-
-                    <span className="text-xs font-bold text-[#0097CA] group-hover:text-[#007EA8] flex items-center gap-0.5 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform">
-                      <span>{language === "ar" ? "عرض التجربة" : "View experience"}</span>
+                    <span className="text-xs font-bold text-[#0097CA] group-hover:text-[#1D264B] flex items-center gap-1 transition-colors">
+                      <span>{isAr ? "عرض التجربة" : "View details"}</span>
                       <span>→</span>
                     </span>
                   </div>
@@ -1132,69 +879,9 @@ export default function HomePage() {
         </section>
 
         {/* ==============================================================
-            SECTION 10: WHY BOOK WITH US (STAT BLOCKS)
+            SECTION 7: VERIFIED GOOGLE REVIEWS (ELFSIGHT)
             ============================================================== */}
-        <section className="bg-[#FAFBFC] py-14 lg:py-20 border-b border-gray-200/80">
-          <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10">
-            <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1.9fr] gap-8 lg:gap-14 items-center">
-              {/* Left Column: Heading & Subtitle */}
-              <div className="space-y-2">
-                <p className="t-eyebrow text-[#0097CA] mb-1.5 tracking-wider">
-                  {language === "ar" ? "لماذا تحجز معنا" : "WHY BOOK WITH US"}
-                </p>
-                <h2 className="text-xl sm:text-2xl font-bold text-black leading-snug">
-                  {language === "ar"
-                    ? "فريق عمل محلي متمرس في قطر يقود هذه التجارب منذ عام 2010."
-                    : "A Doha-based expert team operating curated Qatar tours since 2010."}
-                </h2>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  {language === "ar"
-                    ? "نحن من نصمم التجارب، ندرب المرشدين، ونجيب على كل استفساراتكم مباشرة."
-                    : "We design the experiences, train the guides, and answer the phone."}
-                </p>
-              </div>
-
-              {/* Right Column: 3 Stat Blocks */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 lg:pt-0">
-                <div className="space-y-1 border-l sm:border-l-0 sm:border-r rtl:border-l-0 rtl:border-r-0 rtl:sm:border-l border-gray-200 px-3">
-                  <div className="text-3xl font-extrabold text-black">2010</div>
-                  <div className="text-xs font-semibold text-gray-700">
-                    {language === "ar" ? "خبرة وعمل مستمر" : "Operating since"}
-                  </div>
-                  <p className="text-[11px] text-gray-500 leading-snug">
-                    {language === "ar"
-                      ? "فريق محلي متخصص: تتحدث مباشرة مع من يدير رحلتك في قطر."
-                      : "Doha-based: you talk directly to the team that runs your tour."}
-                  </p>
-                </div>
-
-                <div className="space-y-1 border-l sm:border-l-0 sm:border-r rtl:border-l-0 rtl:border-r-0 rtl:sm:border-l border-gray-200 px-3">
-                  <div className="text-3xl font-extrabold text-black">27</div>
-                  <div className="text-xs font-semibold text-gray-700">
-                    {language === "ar" ? "جولة منسقة ومضمونة" : "Curated Qatar tours"}
-                  </div>
-                  <p className="text-[11px] text-gray-500 leading-snug">
-                    {language === "ar"
-                      ? "تغطي الدوحة، سيلين، خور العديد، لوسيل، والساحل الغربي."
-                      : "Across Doha, Inland Sea, Lusail, Al Khor, and Zekreet."}
-                  </p>
-                </div>
-
-                <div className="space-y-1 px-3">
-                  <div className="text-3xl font-extrabold text-amber-500">★ 4.95</div>
-                  <div className="text-xs font-semibold text-gray-700">
-                    {language === "ar" ? "عبر 50 ألف تقييم" : "Across 50K+ reviews"}
-                  </div>
-                  <p className="text-[11px] text-gray-500 leading-snug">
-                    {language === "ar"
-                      ? "تقييمات موثقة من مسافرين حول العالم."
-                      : "Verified reviews from international travelers."}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <GoogleReviewsSection showAllReviewsLink />
       </main>
 
       <Footer />

@@ -11,22 +11,22 @@
   --font-arabic: 'Cairo', 'Noto Sans Arabic', Tahoma, sans-serif;
 
   --color-canvas: #FAFBFC;
-  --color-navy: #0A1E3F;
-  --color-navy-dark: #07152B;
-  --color-navy-light: #162E56;
-  --color-ocean: #00A3C4;
-  --color-ocean-dark: #0284C7;
+  --color-navy: #1D264B;
+  --color-navy-dark: #131B3A;
+  --color-navy-light: #2A3566;
+  --color-ocean: #38A9E6;
+  --color-ocean-dark: #0097CA;
   --color-primary: #0097CA;
-  --color-primary-dark: #007399;
-  --color-primary-light: #EBF7FA;
-  --color-gold: #D4AF37;
-  --color-gold-light: #F6E05E;
-  --color-gold-soft: #FDF8EB;
+  --color-primary-dark: #007AA8;
+  --color-primary-light: #EAF6FD;
+  --color-gold: #F5BA41;
+  --color-gold-light: #FAD375;
+  --color-gold-soft: #FEF8E8;
   --color-sand: #F8F5EE;
   --color-sand-muted: #EBE6D9;
-  --color-charcoal: #1A2B33;
-  --color-muted-text: #808283;
-  --color-border-line: #E5E9EE;
+  --color-charcoal: #1D264B;
+  --color-muted-text: #64748B;
+  --color-border-line: #E2E8F0;
 }
 
 :root {

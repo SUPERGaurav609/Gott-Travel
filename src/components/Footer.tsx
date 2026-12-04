@@ -54,7 +54,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#051C2C] text-white pt-16 pb-10 border-t border-white/10">
+    <footer className="bg-[#131B3A] text-white pt-16 pb-10 border-t border-white/10">
       <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr_1fr] gap-10 lg:gap-14">
           {/* Left Column: Brand & Newsletter Subscription */}
@@ -96,7 +96,7 @@ export function Footer() {
               </div>
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-full bg-[#0097CA] hover:bg-[#0085B2] text-white font-bold text-xs flex items-center gap-1.5 shadow-md transition-all cursor-pointer whitespace-nowrap"
+                className="px-5 py-2.5 rounded-full bg-[#F5BA41] hover:bg-[#e5aa30] text-[#131B3A] font-bold text-xs flex items-center gap-1.5 shadow-md transition-all cursor-pointer whitespace-nowrap"
               >
                 {subscribed ? (
                   <>
@@ -132,6 +132,11 @@ export function Footer() {
               <li>
                 <Link href="/multiday" className="hover:text-cyan-300 transition-colors">
                   {language === "ar" ? "رحلات متعددة الأيام" : "Multi-day tours"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/reviews" className="hover:text-cyan-300 transition-colors">
+                  {language === "ar" ? "تقييمات الضيوف" : "Reviews"}
                 </Link>
               </li>
               <li>

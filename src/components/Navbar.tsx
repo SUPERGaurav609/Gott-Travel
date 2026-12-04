@@ -15,8 +15,7 @@ import {
   X,
   Globe,
   MapPin,
-  Check,
-  Compass
+  Check
 } from "lucide-react";
 import { Language } from "@/translations";
 
@@ -154,8 +153,8 @@ export function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           isHeroMode
-            ? "bg-white/[0.07] backdrop-blur-xl border-b border-white/10 shadow-[0_4px_24px_0_rgba(0,0,0,0.1)] py-3 sm:py-4 lg:py-5 text-white"
-            : "bg-white/85 backdrop-blur-2xl border-b border-[#E5E9EE] shadow-[0_4px_20px_rgba(0,0,0,0.06)] py-2.5 sm:py-3 text-black"
+            ? "bg-[#131B3A]/35 backdrop-blur-xl border-b border-white/15 shadow-[0_4px_24px_0_rgba(19,27,58,0.22)] py-3 sm:py-4 lg:py-5 text-white"
+            : "bg-white/90 backdrop-blur-2xl border-b border-slate-200/80 shadow-[0_4px_20px_rgba(29,38,75,0.06)] py-2.5 sm:py-3 text-[#1D264B]"
         }`}
       >
         <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-10 flex items-center justify-between gap-2 relative">
@@ -348,11 +347,31 @@ export function Navbar() {
               )}
             </div>
 
-            {/* Menu 3: About */}
+            {/* Menu 3: Reviews */}
+            <Link
+              href="/reviews"
+              className={`font-semibold text-[13.5px] lg:text-[14.5px] transition-colors cursor-pointer ${
+                pathname === "/reviews"
+                  ? isHeroMode
+                    ? "text-cyan-300 font-bold drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
+                    : "text-[#0097CA] font-bold"
+                  : isHeroMode
+                  ? "text-white/90 hover:text-cyan-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
+                  : "text-black hover:text-[#0097CA]"
+              }`}
+            >
+              {language === "ar" ? "التقييمات" : "Reviews"}
+            </Link>
+
+            {/* Menu 4: About */}
             <Link
               href="/about"
               className={`font-semibold text-[13.5px] lg:text-[14.5px] transition-colors cursor-pointer ${
-                isHeroMode
+                pathname === "/about"
+                  ? isHeroMode
+                    ? "text-cyan-300 font-bold drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
+                    : "text-[#0097CA] font-bold"
+                  : isHeroMode
                   ? "text-white/90 hover:text-cyan-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
                   : "text-black hover:text-[#0097CA]"
               }`}
@@ -654,6 +673,19 @@ export function Navbar() {
                   </div>
                 )}
               </div>
+
+              {/* Reviews */}
+              <Link
+                href="/reviews"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`text-base font-bold py-2 border-b ${
+                  isHeroMode
+                    ? "text-white hover:text-cyan-300 border-white/10"
+                    : "text-black hover:text-[#0097CA] border-gray-100"
+                }`}
+              >
+                {language === "ar" ? "التقييمات" : "Reviews"}
+              </Link>
 
               {/* About */}
               <Link
