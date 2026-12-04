@@ -224,14 +224,14 @@ export function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-[90] transition-all duration-300 ${
           isHeroMode
-            ? "bg-[#131B3A]/35 backdrop-blur-xl border-b border-white/15 shadow-[0_4px_24px_0_rgba(19,27,58,0.22)] py-3 sm:py-4 lg:py-5 text-white"
-            : "bg-white/90 backdrop-blur-2xl border-b border-slate-200/80 shadow-[0_4px_20px_rgba(29,38,75,0.06)] py-2.5 sm:py-3 text-[#1D264B]"
+            ? "bg-[#131B3A]/45 backdrop-blur-xl border-b border-white/15 shadow-[0_4px_24px_0_rgba(19,27,58,0.22)] py-2 sm:py-2.5 lg:py-3 text-white"
+            : "bg-white/95 backdrop-blur-2xl border-b border-slate-200/80 shadow-[0_4px_20px_rgba(29,38,75,0.06)] py-2 sm:py-2.5 text-[#1D264B]"
         }`}
       >
         <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-10 flex items-center justify-between gap-2 relative">
           {/* 1. LEFT: Brand Logo */}
           <Link href="/" className="shrink-0 flex items-center gap-2 group">
-            <div className="relative h-9 sm:h-11 md:h-12 lg:h-14 w-36 sm:w-44 md:w-52 lg:w-60">
+            <div className="relative h-9 sm:h-10 md:h-11 lg:h-11 w-36 sm:w-44 md:w-52 lg:w-56">
               <Image
                 src="/brand/logo-blue.png"
                 alt="GottQatar"
@@ -270,7 +270,7 @@ export function Navbar() {
             {/* Menu 1: Experiences (with Mega-Dropdown) */}
             <div
               ref={expRef}
-              className="static py-2 -my-2"
+              className="static py-3 -my-3"
               onMouseEnter={openExpMenu}
               onMouseMove={() => {
                 if (!expDropdownOpen) openExpMenu();
@@ -309,11 +309,11 @@ export function Navbar() {
                 <div
                   onMouseEnter={openExpMenu}
                   onMouseLeave={scheduleCloseExpMenu}
-                  className="absolute top-full left-1/2 -translate-x-1/2 pt-1.5 z-[100] w-[1060px] max-w-[calc(100vw-32px)]"
+                  className="absolute top-full left-1/2 -translate-x-1/2 pt-0 z-[100] w-[1060px] max-w-[calc(100vw-32px)]"
                 >
-                  {/* Invisible hover bridge so diagonal/slow pointer movement never hits a gap */}
-                  <div className="absolute -top-5 inset-x-0 h-6" aria-hidden="true" />
-                  <div className="relative bg-white rounded-2xl shadow-[0_24px_60px_rgba(19,27,58,0.18)] border border-slate-200 p-5 sm:p-6 text-[#1D264B] max-h-[82vh] overflow-y-auto">
+                  {/* Invisible hover bridge extending over header padding so cursor never hits a dead-zone */}
+                  <div className="absolute -top-4 inset-x-0 h-5" aria-hidden="true" />
+                  <div className="relative bg-white rounded-b-2xl rounded-t-xl shadow-[0_24px_60px_rgba(19,27,58,0.18)] border border-slate-200 px-5 pt-4 pb-5 sm:px-6 sm:pt-4 sm:pb-6 text-[#1D264B] max-h-[82vh] overflow-y-auto">
                     {/* 4 Column Layout: Qatar Experiences */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
                       {EXPERIENCES_DROPDOWN_SECTIONS.map((sec) => (
@@ -369,7 +369,7 @@ export function Navbar() {
             {/* Menu 2: Destinations (with Dropdown) */}
             <div
               ref={destRef}
-              className="relative py-2 -my-2"
+              className="relative py-3 -my-3"
               onMouseEnter={openDestMenu}
               onMouseMove={() => {
                 if (!destDropdownOpen) openDestMenu();
@@ -408,10 +408,10 @@ export function Navbar() {
                 <div
                   onMouseEnter={openDestMenu}
                   onMouseLeave={scheduleCloseDestMenu}
-                  className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-[100]"
+                  className="absolute top-full left-1/2 -translate-x-1/2 pt-0.5 z-[100]"
                   style={{ width: "min(400px, 92vw)" }}
                 >
-                  <div className="absolute -top-4 inset-x-0 h-5" aria-hidden="true" />
+                  <div className="absolute -top-3 inset-x-0 h-4" aria-hidden="true" />
                   <div className="relative bg-white rounded-2xl shadow-[0_24px_60px_rgba(19,27,58,0.18)] border border-slate-200 p-3 text-[#1D264B]">
                     <div className="grid grid-cols-2 gap-1">
                       {DESTINATION_LIST.map((dest) => (
@@ -532,9 +532,9 @@ export function Navbar() {
                 <div
                   onMouseEnter={openLangMenu}
                   onMouseLeave={scheduleCloseLangMenu}
-                  className="absolute right-0 rtl:right-auto rtl:left-0 top-full pt-2 z-[100]"
+                  className="absolute right-0 rtl:right-auto rtl:left-0 top-full pt-0.5 z-[100]"
                 >
-                  <div className="absolute -top-4 inset-x-0 h-5" aria-hidden="true" />
+                  <div className="absolute -top-3 inset-x-0 h-4" aria-hidden="true" />
                   <div className="relative w-[300px] sm:w-[380px] max-w-[92vw] max-h-[80vh] overflow-y-auto bg-white rounded-2xl shadow-[0_24px_60px_rgba(19,27,58,0.18)] border border-slate-200 p-4 sm:p-5 space-y-4 text-[#1D264B]">
                   {/* Header */}
                   <div className="flex items-center justify-between pb-3 border-b border-gray-200/80">
