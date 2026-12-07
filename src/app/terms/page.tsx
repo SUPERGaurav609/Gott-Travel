@@ -27,10 +27,10 @@ const TERMS_SECTIONS: TermSection[] = [
     title: "General",
     titleAr: "أحكام عامة",
     content: [
-      "All terms below are general and apply to every product on oceanairtravels.com unless something different is stated on the product page.",
-      'A Customer must include every name on the booking form intending to travel with us. A Product is any service sold by OceanAir Travel & Tourism LLC ("OceanAir").',
-      "All customers will be deemed to have read, understood and accepted these conditions. A contract between you and OceanAir exists once we have confirmed your booking in writing and issued a confirmation.",
-      "The person signing the booking form warrants they have full authority on behalf of everyone named on it. The contract is subject to UAE law and the exclusive jurisdiction of UAE courts. No employee may alter these terms unless authorised in writing by the CEO.",
+      "All terms below are general and apply to every product on gottqatar.com unless something different is stated on the product page.",
+      'A Customer must include every name on the booking form intending to travel with us. A Product is any service sold by GottQatar LLC ("GottQatar").',
+      "All customers will be deemed to have read, understood and accepted these conditions. A contract between you and GottQatar exists once we have confirmed your booking in writing and issued a confirmation.",
+      "The person signing the booking form warrants they have full authority on behalf of everyone named on it. The contract is subject to Qatar law and the exclusive jurisdiction of Qatar courts. No employee may alter these terms unless authorised in writing by the CEO.",
     ],
     contentAr: [
       "تسري جميع الشروط والأحكام أدناه على كافة المنتجات والتجارب المتاحة عبر الموقع، ما لم يُنص على خلاف ذلك صراحة في صفحة التجربة.",
@@ -60,13 +60,13 @@ const TERMS_SECTIONS: TermSection[] = [
     titleAr: "الجهة المشغلة للموقع",
     content: [
       "The website (software, text, images, videos, services, products) is provided by:",
-      "1005, 10th Floor, Sobha Sapphire Building — Al Khaleej Al Tejari 2 St, Business Bay, Dubai, UAE.",
-      "Contact: support@oceanairtravels.com · +971 55 403 0943.",
+      "Doha, State of Qatar.",
+      "Contact: support@gottqatar.com · +974 50 123 4567.",
     ],
     contentAr: [
       "يتم تشغيل هذا الموقع الإلكتروني (البرمجيات، المحتوى، الصور، الفيديوهات والخدمات) بواسطة:",
       "مكتب 1005، الطابق العاشر، مبنى شوبا سافاير — شارع الخليج التجاري 2، الخليج التجاري، دبي، الإمارات العربية المتحدة.",
-      "للتواصل وخدمة العملاء: support@oceanairtravels.com · +971 55 403 0943.",
+      "للتواصل وخدمة العملاء: support@gottqatar.com · +974 50 123 4567.",
     ],
   },
   {
@@ -76,7 +76,7 @@ const TERMS_SECTIONS: TermSection[] = [
     titleAr: "الأسعار وترتيبات السفر",
     content: [
       "Some airfares and land arrangements must be paid in full at booking and carry a 100% non-refund on cancellation. In such cases you will be notified at booking. Arrangements are confirmed only when you receive our email confirmation.",
-      "Before a booking is confirmed, OceanAir may amend the product price for circumstances outside our control — government actions, transport cost increases (including fuel), changes in dues/taxes/fees, admission fee increases, hotel rate or availability changes. Advertised prices may vary slightly with seasonal changes and exchange rates. Payments accepted via bank transfer, Visa, or Mastercard.",
+      "Before a booking is confirmed, GottQatar may amend the product price for circumstances outside our control — government actions, transport cost increases (including fuel), changes in dues/taxes/fees, admission fee increases, hotel rate or availability changes. Advertised prices may vary slightly with seasonal changes and exchange rates. Payments accepted via bank transfer, Visa, or Mastercard.",
       "Advertised prices are shown exclusive of a 5% UAE government tax (VAT). This tax is added on top of the price and itemised as a separate 'Gov Tax (5%)' line in your order summary before payment; the total you confirm at checkout is the amount charged.",
     ],
     contentAr: [
@@ -92,14 +92,14 @@ const TERMS_SECTIONS: TermSection[] = [
     titleAr: "طرق وسياسات الدفع",
     content: [
       "Your card is charged at booking. If the provider does not accept your booking, the charge is reversed.",
-      "We use Stripe and MamoPay as payment partners — Visa, Mastercard, American Express, Discover, Diners Club, Google Pay, Apple Pay, and major Chinese payment methods are all supported.",
-      "Option 1 — Tours / activities / ground handling (online product). 50% at booking if confirmation is immediate. Balance paid on pickup to the OceanAir representative. 'Cash on pickup' may be elected; the total is collected on pickup.",
+      "We use SkipCash as payment partners — Visa, Mastercard, American Express, Discover, Diners Club, Google Pay, Apple Pay, and major Chinese payment methods are all supported.",
+      "Option 1 — Tours / activities / ground handling (online product). 50% at booking if confirmation is immediate. Balance paid on pickup to the GottQatar representative. 'Cash on pickup' may be elected; the total is collected on pickup.",
       "Option 2 — Holidays & tour packages excluding flight tickets. 50% at booking to issue the e-voucher; balance (the remaining 50%) due 7 days before travel.",
       "Option 3 — Holidays & tour packages including flight tickets. Reservation confirmed on full payment due at booking. 20% deposit required within 24 hours of confirmation; balance due 28 days before departure.",
     ],
     contentAr: [
       "يتم تحصيل الرسوم من بطاقتك الائتمانية عند الحجز، وفي حال تعذر قبول الحجز من قِبل المزود يتم إلغاء الرسوم وإعادتها فوراً إلى حسابك.",
-      "نعتمد بوابات دفع دولية مشفرة (Stripe و MamoPay) تدعم بطاقات فيزا، ماستركارد، أمريكان إكسبريس، ديسكفر، داينرز كلوب، آبل باي، وجوجل باي.",
+      "نعتمد بوابات دفع دولية مشفرة (SkipCash) تدعم بطاقات فيزا، ماستركارد، أمريكان إكسبريس، ديسكفر، داينرز كلوب، آبل باي، وجوجل باي.",
       "الخيار 1 — الجولات والأنشطة اليومية والنقل: دفع 50% عند الحجز الفوري، وسداد المبلغ المتبقي لمندوب الشركة عند الاستقبال. كما يمكن اختيار 'الدفع نقداً عند الاستقبال' ليتم تحصيل الإجمالي كاملاً عند الحضور.",
       "الخيار 2 — باقات العطلات دون تذاكر طيران: دفع 50% لإصدار القسيمة الإلكترونية، وسداد الـ 50% المتبقية قبل 7 أيام من موعد السفر.",
       "الخيار 3 — باقات العطلات الشاملة لتذاكر الطيران: يتأكد الحجز بالسداد الكامل عند الحجز، مع إمكانية دفع عربون 20% خلال 24 ساعة وسداد الرصيد المتبقي قبل 28 يوماً من المغادرة.",
@@ -111,9 +111,9 @@ const TERMS_SECTIONS: TermSection[] = [
     title: "Online payment requirements",
     titleAr: "متطلبات الدفع الإلكتروني والامتثال",
     content: [
-      "OceanAir does not deal with or provide services to OFAC-sanctioned countries, in compliance with UAE law.",
-      "Online payments are supported in AED (UAE Dirhams) and USD (US Dollars). For card transactions, customer identification must match the card used.",
-      "If you book one of our products through a third-party provider (e.g. booking.com), all inquiries and communications must go to that provider — not OceanAir. We are not responsible for issues arising from third-party transactions. Disputes are adjudicated under UAE law.",
+      "GottQatar does not deal with or provide services to OFAC-sanctioned countries, in compliance with Qatar law.",
+      "Online payments are supported in QAR (Qatari Riyals) and USD (US Dollars). For card transactions, customer identification must match the card used.",
+      "If you book one of our products through a third-party provider (e.g. booking.com), all inquiries and communications must go to that provider — not GottQatar. We are not responsible for issues arising from third-party transactions. Disputes are adjudicated under Qatar law.",
     ],
     contentAr: [
       "تلتزم الشركة بالقوانين والأنظمة المعمول بها في دولة الإمارات العربية المتحدة ولا تتعامل أو تقدم أي خدمات للدول الخاضعة لعقوبات مكتب مراقبة الأصول الأجنبية (OFAC).",
@@ -155,11 +155,11 @@ const TERMS_SECTIONS: TermSection[] = [
     title: "Cancellation policy",
     titleAr: "سياسة الإلغاء والقوة القاهرة",
     content: [
-      "OceanAir reserves the right to cancel any confirmed booking. We will not cancel a Guaranteed Departure product except under force majeure — war, threat of war, riot, civil strife, industrial dispute, terrorist activity, natural or nuclear disaster, fire, adverse weather, flight cancellation, or other circumstances outside our control.",
-      "Compensation is not available if OceanAir is forced to cancel due to force majeure. If we cannot provide the tour booked, all payments received (less insurance premiums) are returned, or an alternative date or tour of comparable standard is offered.",
-      "If you cancel an activity, the cancellation policy on your OceanAir voucher is authoritative — read it carefully.",
+      "GottQatar reserves the right to cancel any confirmed booking. We will not cancel a Guaranteed Departure product except under force majeure — war, threat of war, riot, civil strife, industrial dispute, terrorist activity, natural or nuclear disaster, fire, adverse weather, flight cancellation, or other circumstances outside our control.",
+      "Compensation is not available if GottQatar is forced to cancel due to force majeure. If we cannot provide the tour booked, all payments received (less insurance premiums) are returned, or an alternative date or tour of comparable standard is offered.",
+      "If you cancel an activity, the cancellation policy on your GottQatar voucher is authoritative — read it carefully.",
       "If no policy is stated on the voucher or product page, the defaults are: up to 4 days before activity — full refund. 3 days, day before, or no-show — no refund.",
-      "OceanAir or its supplier may cancel without adherence to the cancellation period if weather, government action, or other unforeseeable circumstances endanger or substantially impede the activity.",
+      "GottQatar or its supplier may cancel without adherence to the cancellation period if weather, government action, or other unforeseeable circumstances endanger or substantially impede the activity.",
     ],
     contentAr: [
       "تحتفظ الشركة بحق إلغاء أي حجز مؤكد، ولن يتم إلغاء رحلات المغادرة المضمونة إلا في حالات القوة القاهرة الاستثنائية مثل الكوارث الطبيعية، سوء الأحوال الجوية الشديد، أو القرارات الحكومية الإلزامية.",
@@ -175,7 +175,7 @@ const TERMS_SECTIONS: TermSection[] = [
     title: "Exclusion",
     titleAr: "الاستبعاد وعدم الأهلية",
     content: [
-      "OceanAir may refuse admittance or exclude you from any activity if you do not meet the eligibility requirements, if your participation puts you or others at risk, or if you interfere with the proper conduct of the activity. In these cases, the price paid is not refunded.",
+      "GottQatar may refuse admittance or exclude you from any activity if you do not meet the eligibility requirements, if your participation puts you or others at risk, or if you interfere with the proper conduct of the activity. In these cases, the price paid is not refunded.",
       "This is done excluding any compensation for damages or other claims under any legal basis — applies to all cancellation policies.",
     ],
     contentAr: [
@@ -201,7 +201,7 @@ const TERMS_SECTIONS: TermSection[] = [
     title: "Other conditions",
     titleAr: "شروط وحدود المسؤولية",
     content: [
-      "To the maximum extent permitted by law, OceanAir accepts no responsibility for any damage, loss, accident, sickness, injury, or death arising out of activities or in connection with your contract with us and/or the activity operator.",
+      "To the maximum extent permitted by law, GottQatar accepts no responsibility for any damage, loss, accident, sickness, injury, or death arising out of activities or in connection with your contract with us and/or the activity operator.",
       "You are advised to have comprehensive travel and health insurance. All personal effects are at your sole risk during activities. You take responsibility for ensuring you are physically and mentally capable of participating in the chosen activity.",
     ],
     contentAr: [
@@ -217,7 +217,7 @@ const TERMS_SECTIONS: TermSection[] = [
     content: [
       "At booking, provide full, correct names as they appear on your passport. Changes to the original booking are subject to availability if full payment has been received and/or a voucher has been issued.",
       "Refunds against any purchase made through this website are returned to the original payment method.",
-      "Clients wishing to cancel must inform OceanAir in writing, signed by the lead passenger. Cancellation takes effect on the date the request is received.",
+      "Clients wishing to cancel must inform GottQatar in writing, signed by the lead passenger. Cancellation takes effect on the date the request is received.",
       "Cancellation charges:",
       "· Up to 14 days before departure — AED 500 per person",
       "· 7 to 2 days (48 hours) before — 50% (minimum AED 500 per person)",
@@ -240,9 +240,9 @@ const TERMS_SECTIONS: TermSection[] = [
     titleAr: "سياسة الاسترداد المالي",
     content: [
       "Refunds are issued within 30 working days, credited to the card used. If the card payment is made before the booked service is not honoured or revoked, this is considered a booking cancellation and cancellation fees apply. Further claims for damages are reserved.",
-      "No refund is given for air tickets or partially used services. Once a booking is confirmed, amendments must be advised by the lead passenger and incur the cost of the amended service plus an administration fee of AED 250. No requested change can be guaranteed.",
-      "If any party member cannot travel due to death, injury, serious illness (self, close relative, or friend), redundancy, or jury service, it may be possible to transfer the booking to another suitable person or to a similar date/tour, subject to written notice confirmed by OceanAir.",
-      "OceanAir does not pay fees charged by your bank for processing credited amounts. Once hotel reservations are confirmed, OceanAir may substitute hotels with others of a similar category. Hotels may close facilities for operational reasons without prior notice.",
+      "No refund is given for air tickets or partially used services. Once a booking is confirmed, amendments must be advised by the lead passenger and incur the cost of the amended service plus an administration fee of QAR 250. No requested change can be guaranteed.",
+      "If any party member cannot travel due to death, injury, serious illness (self, close relative, or friend), redundancy, or jury service, it may be possible to transfer the booking to another suitable person or to a similar date/tour, subject to written notice confirmed by GottQatar.",
+      "GottQatar does not pay fees charged by your bank for processing credited amounts. Once hotel reservations are confirmed, GottQatar may substitute hotels with others of a similar category. Hotels may close facilities for operational reasons without prior notice.",
     ],
     contentAr: [
       "تتم معالجة مبالغ الاسترداد خلال 30 يوم عمل وتودع في حساب البطاقة المستخدمة. لا تتحمل الشركة أي رسوم إضافية قد تفرضها البنوك لمعالجة المبالغ المودعة.",
@@ -307,7 +307,7 @@ export default function TermsPage() {
             <p className="text-xs sm:text-sm text-gray-600 font-normal leading-relaxed max-w-2xl">
               {language === "ar"
                 ? "كيف تعمل الحجوزات، والمدفوعات، والإلغاء، والاسترداد عند الحجز مع جوّ قطر للسياحة والسفر."
-                : "How bookings, payments, cancellations, and refunds work when you book with OceanAir Travels & Tourism LLC."}
+                : "How bookings, payments, cancellations, and refunds work when you book with GottQatar LLC."}
             </p>
 
             <div className="pt-1 text-[11px] text-gray-400 font-medium">

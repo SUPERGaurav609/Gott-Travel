@@ -51,7 +51,7 @@ const COOKIE_SECTIONS: CookieSection[] = [
     titleAr: "الملفات والأدوات المستخدمة",
     content: [
       "Essential — your cookie choice (so we do not ask again), an anonymous id that records that choice for our records, your language and currency preferences, your in-progress cart, and the security/session cookies set by our hosting (Vercel) and security/delivery network (Cloudflare).",
-      "Payments — when you check out, our payment provider Stripe sets cookies it needs to process the payment securely and detect fraud. These are essential to completing a booking.",
+      "Payments — when you check out, our payment provider SkipCash sets cookies it needs to process the payment securely and detect fraud. These are essential to completing a booking.",
       "Maps — on pages that show a map, Google Maps may set cookies needed to display and interact with the map.",
       "Performance — Vercel Speed Insights measures real-visitor page-load performance (Core Web Vitals). It is cookieless and aggregate, does not identify you, and is treated as essential performance measurement.",
       "Analytics — we use PostHog and Vercel Web Analytics to understand site usage. Both run only after you consent (in consent-required regions such as the EU, EEA and UK); PostHog is configured for privacy (no session recording, no advertising use) and Vercel Web Analytics is cookieless. Analytics identifiers typically last up to 12 months, and cookie consent records are kept for up to 5 years as proof of your choice.",
@@ -59,7 +59,7 @@ const COOKIE_SECTIONS: CookieSection[] = [
     ],
     contentAr: [
       "الأساسية: حفظ تفضيلات الكوكيز (حتى لا نسألك مجدداً)، رمز معرف مجهول لتوثيق اختيارك، لغتك المفضلة، عملتك المختارة، سلة الحجز قيد التنفيذ، وملفات تعريف ارتباط الأمان والجلسة المحددة بواسطة شبكة الاستضافة والتوزيع السحابي.",
-      "المدفوعات: عند الدفع، يحدد مزود الدفع (Stripe) ملفات تعريف الارتباط اللازمة لمعالجة الدفع بأمان ومنع الاحتيال، وتعد ضرورية لإتمام الحجز بنجاح.",
+      "المدفوعات: عند الدفع، يحدد مزود الدفع (SkipCash) ملفات تعريف الارتباط اللازمة لمعالجة الدفع بأمان ومنع الاحتيال، وتعد ضرورية لإتمام الحجز بنجاح.",
       "الخرائط: في الصفحات التي تعرض الخرائط، قد تحدد Google Maps ملفات ضرورية لعرض الخريطة والتفاعل معها بصورة دقيقة.",
       "الأداء: تقيس أدوات السرعة والأداء سرعة تحميل الصفحات وتجربة التصفح الفعلية بشكل مجمع ومجهول دون أي ملفات تتبع شخصية.",
       "التحليلات: نستخدم أدوات إحصائية لفهم استخدام الموقع دون تسجيل جلسات أو استخدام إعلاني. تدوم المعرفات الإحصائية حتى 12 شهراً فقط وتُحفظ سجلات الموافقة لمدة 5 سنوات كدليل على اختيارك.",
@@ -88,10 +88,10 @@ const COOKIE_SECTIONS: CookieSection[] = [
     title: "Third parties",
     titleAr: "الأطراف الثالثة والمزودون",
     content: [
-      "Some cookies are set by the providers we rely on to run the service — including Stripe (payments), Cloudflare and Vercel (hosting, security, delivery and cookieless performance measurement), Google Maps (maps), PostHog and Vercel Web Analytics (analytics) and Sentry (error monitoring). Each processes data under its own privacy terms; we only enable analytics providers where you have consented.",
+      "Some cookies are set by the providers we rely on to run the service — including SkipCash (payments), Cloudflare and Vercel (hosting, security, delivery and cookieless performance measurement), Google Maps (maps), PostHog and Vercel Web Analytics (analytics) and Sentry (error monitoring). Each processes data under its own privacy terms; we only enable analytics providers where you have consented.",
     ],
     contentAr: [
-      "يتم تعيين بعض الملفات بواسطة مزودي الخدمات المعتمدين لتشغيل المنصة — مثل Stripe للمدفوعات، وشبكات الاستضافة والأمان السحابية، وGoogle Maps للخرائط، وأدوات التحليل ومراقبة الأداء. يعالج كل مزود البيانات وفق شروط الخصوصية الخاصة به، ولا نفعل المزودين التحليليين إلا بعد موافقتك الصريحة.",
+      "يتم تعيين بعض الملفات بواسطة مزودي الخدمات المعتمدين لتشغيل المنصة — مثل SkipCash للمدفوعات، وشبكات الاستضافة والأمان السحابية، وGoogle Maps للخرائط، وأدوات التحليل ومراقبة الأداء. يعالج كل مزود البيانات وفق شروط الخصوصية الخاصة به، ولا نفعل المزودين التحليليين إلا بعد موافقتك الصريحة.",
     ],
   },
   {
@@ -101,11 +101,11 @@ const COOKIE_SECTIONS: CookieSection[] = [
     titleAr: "التعديلات ووسائل التواصل",
     content: [
       'We will update this policy when our use of cookies changes; the "last updated" date above always reflects the current version.',
-      "Questions about cookies or privacy? Contact us at support@oceanairtravels.com or call +971 4 584 0404. See also our Privacy Policy.",
+      "Questions about cookies or privacy? Contact us at support@gottqatar.com or call +974 4457 4140. See also our Privacy Policy.",
     ],
     contentAr: [
       'نقوم بتحديث هذه السياسة عند حدوث أي تغيير في استخدامنا لملفات تعريف الارتباط؛ ويعكس تاريخ "آخر تحديث" في أعلى الصفحة الإصدار المعتمد دوماً.',
-      "هل لديك أي استفسار حول ملفات تعريف الارتباط أو الخصوصية؟ يسعدنا تواصلك معنا عبر support@oceanairtravels.com أو الاتصال بالرقم +971 4 584 0404. يمكنك أيضاً مراجعة صفحة سياسة الخصوصية.",
+      "هل لديك أي استفسار حول ملفات تعريف الارتباط أو الخصوصية؟ يسعدنا تواصلك معنا عبر support@gottqatar.com أو الاتصال بالرقم +974 4457 4140. يمكنك أيضاً مراجعة صفحة سياسة الخصوصية.",
     ],
   },
 ];
@@ -164,7 +164,7 @@ export default function CookiePolicyPage() {
             <p className="text-xs sm:text-sm text-gray-600 font-normal leading-relaxed max-w-2xl">
               {language === "ar"
                 ? "كيف تستخدم جوّ قطر ملفات تعريف الارتباط والتقنيات المشابهة، وما هو الغرض من كل منها، وكيف تظل متحكماً في بياناتك."
-                : "How OceanAir uses cookies and similar technologies, what each one is for, and how you stay in control."}
+                : "How GottQatar uses cookies and similar technologies, what each one is for, and how you stay in control."}
             </p>
 
             <div className="pt-1 text-[11px] text-gray-400 font-medium">

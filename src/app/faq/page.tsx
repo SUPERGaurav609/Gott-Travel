@@ -229,7 +229,7 @@ export default function FaqPage() {
                 <div className="space-y-3 pt-1">
                   {/* WhatsApp Channel */}
                   <a
-                    href="https://wa.me/971554030943"
+                    href="https://wa.me/974501234567"
                     target="_blank"
                     rel="noreferrer"
                     className="p-3.5 rounded-2xl border border-gray-200 hover:border-[#0097CA] hover:bg-cyan-50/30 transition-all flex items-center gap-3.5 group cursor-pointer"
@@ -243,14 +243,14 @@ export default function FaqPage() {
                         <ExternalLink className="w-3 h-3 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity" />
                       </span>
                       <p className="text-[11px] text-gray-500 truncate">
-                        +971 55 4030 943
+                        +974 50 123 4567
                       </p>
                     </div>
                   </a>
 
                   {/* Email Channel */}
                   <a
-                    href="mailto:support@oceanairtravels.com"
+                    href="mailto:support@gottqatar.com"
                     className="p-3.5 rounded-2xl border border-gray-200 hover:border-[#0097CA] hover:bg-cyan-50/30 transition-all flex items-center gap-3.5 group cursor-pointer"
                   >
                     <div className="w-10 h-10 rounded-full bg-cyan-50 text-[#0097CA] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -261,14 +261,14 @@ export default function FaqPage() {
                         {language === "ar" ? "البريد الإلكتروني" : "Email"}
                       </span>
                       <p className="text-[11px] text-gray-500 truncate">
-                        support@oceanairtravels.com
+                        support@gottqatar.com
                       </p>
                     </div>
                   </a>
 
                   {/* Phone Channel */}
                   <a
-                    href="tel:+971554030943"
+                    href="tel:+974501234567"
                     className="p-3.5 rounded-2xl border border-gray-200 hover:border-[#0097CA] hover:bg-cyan-50/30 transition-all flex items-center gap-3.5 group cursor-pointer"
                   >
                     <div className="w-10 h-10 rounded-full bg-cyan-50 text-[#0097CA] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -279,7 +279,7 @@ export default function FaqPage() {
                         {language === "ar" ? "الهاتف المباشر" : "Phone"}
                       </span>
                       <p className="text-[11px] text-gray-500 truncate">
-                        +971 55 4030 943
+                        +974 50 123 4567
                       </p>
                     </div>
                   </a>

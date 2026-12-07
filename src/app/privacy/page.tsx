@@ -21,7 +21,7 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
     title: "Preamble",
     titleAr: "مقدمة وتمهيد",
     content: [
-      'This policy governs OceanAir Travels — also known as OceanAir Travel and Tourism LLC ("OceanAir") — registered in the Dubai Court and Department of Economy and Tourism under license number 647907, based in Dubai, UAE. It outlines how we collect, use, and protect personal data obtained through contracts and website usage.',
+      'This policy governs GottQatar — also known as GottQatar Travel and Tourism LLC ("GottQatar") — registered in the Dubai Court and Department of Economy and Tourism under license number 647907, based in Doha, Qatar. It outlines how we collect, use, and protect personal data obtained through contracts and website usage.',
     ],
     contentAr: [
       'تحكم هذه السياسة شركة جوّ قطر / أوشن إير للسياحة والسفر ذ.م.م ("الشركة") — المسجلة لدى دائرة الاقتصاد والسياحة ومحاكم دبي بموجب ترخيص رقم 647907، ومقرها الرئيسي في دبي، الإمارات العربية المتحدة. توضح هذه الوثيقة التزامنا بجمع واستخدام وحماية البيانات الشخصية الناتجة عن التعاقدات وتصفح الموقع الإلكتروني.',
@@ -33,7 +33,7 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
     title: "Data collection",
     titleAr: "جمع البيانات الشخصية",
     content: [
-      "OceanAir collects personal data through two channels: direct input from customers (including WhatsApp, Chat, and other Meta platforms), and interactions with our website and booking systems.",
+      "GottQatar collects personal data through two channels: direct input from customers (including WhatsApp, Chat, and other Meta platforms), and interactions with our website and booking systems.",
       "Types of data collected include name, email, phone number (during contract initiation or fulfilment), and data from website visits such as IP address and browser information. Additional data may be collected from booking system usage — device information and location data — to personalise and improve our services.",
     ],
     contentAr: [
@@ -79,7 +79,7 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
     title: "International data transfers",
     titleAr: "نقل البيانات عبر الحدود الدولية",
     content: [
-      "International data transfers (including data from WhatsApp) comply with relevant data protection regulations — GDPR for EU clients, UAE data protection laws otherwise.",
+      "International data transfers (including data from WhatsApp) comply with relevant data protection regulations — GDPR for EU clients, Qatar data protection laws otherwise.",
       "Transfers outside the EU/EEA are based on adequacy decisions, standard contractual clauses, or other legally recognised mechanisms.",
     ],
     contentAr: [
@@ -122,7 +122,7 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
     titleAr: "فترات الاحتفاظ بالبيانات",
     content: [
       "We keep personal data only for as long as it is needed for the purpose it was collected for, or for as long as we are legally required to keep it. When data is no longer needed, it is deleted or anonymised.",
-      "Booking, invoice, payment and tax-related records: retained for 7 years from the end of the relevant tax/accounting period, to meet UAE tax and accounting obligations.",
+      "Booking, invoice, payment and tax-related records: retained for 7 years from the end of the relevant tax/accounting period, to meet Qatar tax and accounting obligations.",
       "Customer contact records: retained for 7 years where tied to a booking or invoice, otherwise up to 3 years from the last interaction.",
       "Support and contact-form inquiries: retained for up to 3 years after the inquiry is closed, unless a longer period is required.",
       "Analytics data: retained for up to 12 months.",
@@ -155,7 +155,7 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
     title: "EU representative",
     titleAr: "الممثل المعتمد في الاتحاد الأوروبي",
     content: [
-      "Where required under Article 27 GDPR for our processing of EU residents' data, OceanAir will appoint an EU representative and publish their name and EU address here. [EU representative: to be appointed — pending legal confirmation.]",
+      "Where required under Article 27 GDPR for our processing of EU residents' data, GottQatar will appoint an EU representative and publish their name and EU address here. [EU representative: to be appointed — pending legal confirmation.]",
     ],
     contentAr: [
       "وفقاً للمادة 27 من اللائحة العامة لحماية البيانات (GDPR) عند معالجة بيانات المقيمين في الاتحاد الأوروبي، تعين الشركة ممثلاً قانونياً داخل الاتحاد الأوروبي وتعلن عن بياناته وعنوانه هنا فور اعتماد الإجراءات القانونية.",
@@ -183,7 +183,7 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
     title: "Updates and notifications",
     titleAr: "التحديثات والإشعارات",
     content: [
-      'OceanAir will notify users of any material changes to this policy, particularly concerning data handling practices, cookies, or WhatsApp API integration. The "last updated" date above always reflects the current version.',
+      'GottQatar will notify users of any material changes to this policy, particularly concerning data handling practices, cookies, or WhatsApp API integration. The "last updated" date above always reflects the current version.',
     ],
     contentAr: [
       'تخطر الشركة المستخدمين بأي تغييرات جوهرية تطرأ على هذه السياسة، لا سيما ما يتعلق بممارسات معالجة البيانات، ملفات الارتباط، أو تكامل واتساب. ويعكس تاريخ "آخر تحديث" في أعلى الصفحة الإصدار الساري والمعتمد دوماً.',
@@ -195,10 +195,10 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
     title: "Contact",
     titleAr: "التواصل ومسؤول حماية البيانات",
     content: [
-      "For questions or concerns regarding privacy practices or data protection, or to exercise any of your rights, contact us at support@oceanairtravels.com or call +971 4 584 0404.",
+      "For questions or concerns regarding privacy practices or data protection, or to exercise any of your rights, contact us at support@gottqatar.com or call +974 4457 4140.",
     ],
     contentAr: [
-      "لأي استفسارات أو ملاحظات تتعلق بممارسات الخصوصية وحماية البيانات، أو لممارسة أي من حقوقك القانونية، يسعدنا تواصلكم عبر البريد الإلكتروني: support@oceanairtravels.com أو الاتصال بنا على الرقم: +971 4 584 0404.",
+      "لأي استفسارات أو ملاحظات تتعلق بممارسات الخصوصية وحماية البيانات، أو لممارسة أي من حقوقك القانونية، يسعدنا تواصلكم عبر البريد الإلكتروني: support@gottqatar.com أو الاتصال بنا على الرقم: +974 4457 4140.",
     ],
   },
 ];
