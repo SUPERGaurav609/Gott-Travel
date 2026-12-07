@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -27,14 +27,59 @@ export default function CheckoutPage() {
   const [hotelPickup, setHotelPickup] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("card");
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
   const [bookingRef, setBookingRef] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const statusId = params.get("statusId");
+    const txnId = params.get("transactionId") || params.get("id");
+    if (statusId === "2") {
+      setBookingRef(txnId || `GOTT-${Date.now()}`);
+      setIsSubmitted(true);
+      clearCart();
+    } else if (statusId && statusId !== "1") {
+      setPaymentError("Payment was not completed or was cancelled. Please try again.");
+    }
+  }, [clearCart]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const ref = `OA-${Math.floor(100000 + Math.random() * 900000)}`;
-    setBookingRef(ref);
-    setIsSubmitted(true);
-    clearCart();
+    setPaymentError("");
+
+    if (paymentMethod === "later") {
+      const ref = `GOTT-${Math.floor(100000 + Math.random() * 900000)}`;
+      setBookingRef(ref);
+      setIsSubmitted(true);
+      clearCart();
+      return;
+    }
+
+    setIsProcessing(true);
+    try {
+      const res = await fetch("/api/skipcash/create-payment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName,
+          email,
+          phone,
+          hotelPickup,
+          amountQar: totalAmountAed,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.payUrl) {
+        setPaymentError(data?.error || "Unable to start SkipCash payment. Please try again.");
+        setIsProcessing(false);
+        return;
+      }
+      window.location.href = data.payUrl;
+    } catch {
+      setPaymentError("Network error while connecting to SkipCash. Please try again.");
+      setIsProcessing(false);
+    }
   };
 
   return (
@@ -177,7 +222,7 @@ export default function CheckoutPage() {
                         className="text-[#00A3C4]"
                       />
                       <CreditCard className="w-4 h-4 text-[#00A3C4]" />
-                      <span className="font-semibold">Credit / Debit Card (Instant)</span>
+                      <span className="font-semibold">Pay Online via SkipCash (Card / Apple Pay / Google Pay)</span>
                     </label>
 
                     <label
@@ -201,11 +246,22 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
+                {paymentError && (
+                  <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700">
+                    {paymentError}
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full py-4 bg-gradient-to-r from-[#00A3C4] to-[#0284C7] hover:from-[#0284C7] hover:to-[#0A1E3F] text-white font-bold rounded-2xl shadow-lg transition-all text-sm"
+                  disabled={isProcessing}
+                  className="w-full py-4 bg-gradient-to-r from-[#00A3C4] to-[#0284C7] hover:from-[#0284C7] hover:to-[#0A1E3F] disabled:opacity-60 text-white font-bold rounded-2xl shadow-lg transition-all text-sm cursor-pointer"
                 >
-                  Complete Reservation ({formatPrice(totalAmountAed)})
+                  {isProcessing
+                    ? "Redirecting to SkipCash..."
+                    : paymentMethod === "card"
+                    ? `Pay Now via SkipCash (${formatPrice(totalAmountAed)})`
+                    : `Complete Reservation (${formatPrice(totalAmountAed)})`}
                 </button>
 
                 <div className="flex items-center justify-center gap-2 text-xs text-gray-400">
