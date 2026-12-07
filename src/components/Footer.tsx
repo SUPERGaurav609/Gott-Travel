@@ -80,6 +80,54 @@ export function Footer() {
                 gottqatar@gmail.com
               </a>
             </div>
+
+            <div className="flex items-center gap-2.5 pt-2">
+              <a
+                href="https://www.instagram.com/gott_qatar"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 hover:text-white transition-colors text-white/70"
+              >
+                <InstagramIcon className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Facebook"
+                className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 hover:text-white transition-colors text-white/70"
+              >
+                <FacebookIcon className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="https://www.tiktok.com/@gott_qatar"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="TikTok"
+                className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 hover:text-white transition-colors text-white/70 font-bold text-[10px]"
+              >
+                TT
+              </a>
+              <a
+                href="https://youtube.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="YouTube"
+                className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 hover:text-white transition-colors text-white/70"
+              >
+                <YoutubeIcon className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 hover:text-white transition-colors text-white/70"
+              >
+                <LinkedinIcon className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
 
           {/* Right Column 1: Explore */}
@@ -161,7 +209,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright, Credit & Socials */}
+        {/* Bottom Bar: Copyright & Credit */}
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/60">
           <div>
             © 2010-2026 GottQatar LLC. {language === "ar" ? "جميع الحقوق محفوظة." : "All rights reserved."}
@@ -176,54 +224,6 @@ export function Footer() {
               className="font-semibold text-[#38A9E6] hover:text-[#F5BA41] transition-colors underline-offset-4 hover:underline"
             >
               Worknest Connect
-            </a>
-          </div>
-
-          <div className="flex items-center gap-2.5">
-            <a
-              href="https://www.instagram.com/gott_qatar"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram"
-              className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 hover:text-white transition-colors text-white/70"
-            >
-              <InstagramIcon className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href="https://facebook.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Facebook"
-              className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 hover:text-white transition-colors text-white/70"
-            >
-              <FacebookIcon className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href="https://www.tiktok.com/@gott_qatar"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="TikTok"
-              className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 hover:text-white transition-colors text-white/70 font-bold text-[10px]"
-            >
-              TT
-            </a>
-            <a
-              href="https://youtube.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="YouTube"
-              className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 hover:text-white transition-colors text-white/70"
-            >
-              <YoutubeIcon className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 hover:text-white transition-colors text-white/70"
-            >
-              <LinkedinIcon className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
