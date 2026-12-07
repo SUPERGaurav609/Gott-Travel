@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
       Email: email.trim(),
       Street: (hotelPickup || "Doha").trim().slice(0, 100),
       City: "Doha",
-      State: "Doha",
+      State: "QA",
       Country: "QA",
       PostalCode: "00000",
       TransactionId: transactionId,
