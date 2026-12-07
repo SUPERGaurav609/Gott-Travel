@@ -645,6 +645,18 @@ export function Navbar() {
               )}
             </div>
 
+            {/* Book Custom Tour CTA Button */}
+            <Link
+              href="/contact"
+              className={`hidden sm:inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-bold rounded-full px-3.5 py-2 transition-all whitespace-nowrap shadow-sm ${
+                isHeroMode
+                  ? "bg-[#00A3C4] hover:bg-[#0284C7] text-white border border-cyan-300/30"
+                  : "bg-[#00A3C4] hover:bg-[#0A1E3F] text-white"
+              }`}
+            >
+              <span>{language === "ar" ? "احجز جولة مخصصة" : "Book Custom Tour"}</span>
+            </Link>
+
             {/* Cart Button with Count Badge */}
             <button
               onClick={() => setIsCartOpen(true)}
@@ -688,6 +700,14 @@ export function Navbar() {
             }`}
           >
             <nav className="flex flex-col space-y-2">
+              <Link
+                href="/contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full text-center py-2.5 px-4 rounded-xl bg-[#00A3C4] hover:bg-[#0284C7] text-white text-sm font-bold shadow-sm transition-colors mb-1"
+              >
+                {language === "ar" ? "احجز جولة مخصصة" : "Book Custom Tour"}
+              </Link>
+
               {/* Home */}
               <Link
                 href="/"

@@ -70,6 +70,16 @@ export function Footer() {
                 ? "سفاري خور العديد، جولات الدوحة ولوسيل، وتجارب قطر الأصيلة بإشراف فريقنا المحلي منذ عام 2010."
                 : "Curated Khor Al Adaid desert safaris, Doha & Lusail tours, and authentic Arabian hospitality operated by our Doha team since 2010."}
             </p>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs text-white/80">
+              <a href="mailto:info@gottqatar.com" className="hover:text-cyan-300 transition-colors">
+                info@gottqatar.com
+              </a>
+              <span className="text-white/30">•</span>
+              <a href="mailto:gottqatar@gmail.com" className="hover:text-cyan-300 transition-colors">
+                gottqatar@gmail.com
+              </a>
+            </div>
           </div>
 
           {/* Right Column 1: Explore */}
@@ -171,7 +181,7 @@ export function Footer() {
 
           <div className="flex items-center gap-2.5">
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/gott_qatar"
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram"
@@ -189,7 +199,7 @@ export function Footer() {
               <FacebookIcon className="w-3.5 h-3.5" />
             </a>
             <a
-              href="https://tiktok.com"
+              href="https://www.tiktok.com/@gott_qatar"
               target="_blank"
               rel="noreferrer"
               aria-label="TikTok"

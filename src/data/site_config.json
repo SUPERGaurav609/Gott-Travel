@@ -6,7 +6,8 @@
   "reviewCount": 50000,
   "tagline": "Operating since 2010. Curated experiences across Qatar, UAE, and the Arabian Gulf.",
   "phone": "+974 4457 4140",
-  "email": "support@gottqatar.com",
+  "email": "info@gottqatar.com",
+  "secondaryEmail": "gottqatar@gmail.com",
   "whatsapp": "+974 50 123 4567",
   "currencies": [
     { "code": "QAR", "symbol": "QAR", "rate": 1.0 },
