@@ -16,7 +16,6 @@ import { CatalogExperience } from "@/types";
 import {
   Search,
   Star,
-  Check,
   ShieldCheck,
   Clock,
   MapPin,
@@ -220,56 +219,26 @@ export default function HomePage() {
 
       <main className="flex-1">
         {/* ==============================================================
-            SECTION 1: HERO HEADER — NAVY, SKY BLUE & WARM SUN YELLOW
+            SECTION 1: HERO HEADER — VIDEO BACKGROUND & SEARCH BAR ONLY
             ============================================================== */}
-        <section className="relative min-h-[600px] sm:min-h-[650px] lg:min-h-[720px] flex flex-col justify-center bg-[#131B3A] text-white overflow-hidden pt-28 sm:pt-32 lg:pt-36 pb-24">
+        <section className="relative min-h-[600px] sm:min-h-[650px] lg:min-h-[720px] flex flex-col justify-end bg-[#131B3A] text-white overflow-hidden pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-16 lg:pb-20">
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <Image
-              src="/brand/hero/home-hero.jpg"
-              alt="Gott Qatar 4x4 Land Cruisers crossing golden desert dunes alongside Khor Al Adaid Inland Sea at sunset"
-              fill
-              priority
-              className="object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#131B3A] via-[#131B3A]/55 to-[#131B3A]/45" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#131B3A]/90 via-[#1D264B]/45 to-transparent rtl:bg-gradient-to-l" />
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              poster="/brand/hero/home-hero.jpg"
+              className="w-full h-full object-cover object-center"
+            >
+              <source src="/gemini_generated_video_823d5096.mp4" type="video/mp4" />
+            </video>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#131B3A]/75 via-transparent to-[#131B3A]/40" />
           </div>
 
-          <div className="relative z-10 max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 w-full space-y-5">
-            {/* Brand Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
-              <span className="w-2 h-2 rounded-full bg-[#F5BA41]" />
-              <span className="t-eyebrow text-white/95 tracking-[0.16em]">
-                {isAr
-                  ? "الدوحة، قطر · تنظيم الرحلات السياحية منذ 2010"
-                  : "DOHA, QATAR · OPERATING SINCE 2010"}
-              </span>
-            </div>
-
-            {/* Headline */}
-            <h1 className="t-hero-title text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold tracking-tight text-white leading-[1.12] max-w-3xl">
-              {isAr ? (
-                <>
-                  اكتشف جمال قطر مع{" "}
-                  <span className="text-[#F5BA41]">جوّ قطر</span> — برحلات صُممت بشغف.
-                </>
-              ) : (
-                <>
-                  Experience Qatar the{" "}
-                  <span className="text-[#F5BA41]">local</span> way, from golden dunes to Doha’s coast.
-                </>
-              )}
-            </h1>
-
-            {/* Subtitle */}
-            <p className="text-sm sm:text-base text-white/90 max-w-2xl leading-relaxed">
-              {isAr
-                ? "فريق قطري محلي ينظم لك سفاري خور العديد، جولات الدوحة ولوسيل، والرحلات البحرية والثقافية بأعلى معايير الضيافة."
-                : "Your Doha-based travel partner for Inland Sea 4x4 safaris, cultural walks through Souq Waqif, and tailored Qatar journeys."}
-            </p>
-
-            {/* Simple Search Bar */}
-            <div className="pt-2 max-w-xl w-full">
+          <div className="relative z-10 max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 w-full">
+            {/* Search Bar */}
+            <div className="max-w-2xl mx-auto w-full">
               <form onSubmit={handleSearchSubmit} className="relative flex items-center">
                 <Search className="absolute left-4 rtl:left-auto rtl:right-4 w-4 h-4 text-[#38A9E6] pointer-events-none" />
                 <input
@@ -291,36 +260,6 @@ export default function HomePage() {
                   {isAr ? "بحث" : "Search"}
                 </button>
               </form>
-            </div>
-          </div>
-
-          {/* Bottom Trust Strip */}
-          <div className="absolute bottom-0 inset-x-0 bg-[#131B3A]/85 backdrop-blur-md border-t border-white/15 py-3 z-10">
-            <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 flex items-center justify-between sm:justify-start gap-5 sm:gap-9 text-[11px] sm:text-xs font-semibold text-white/95 overflow-x-auto no-scrollbar">
-              <div className="flex items-center gap-2 shrink-0">
-                <Star className="w-4 h-4 fill-[#F5BA41] text-[#F5BA41] shrink-0" />
-                <span className="whitespace-nowrap">
-                  {isAr ? "4.9 تقييم ممتاز عبر جوجل" : "4.9+ Rated on Google"}
-                </span>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <Check className="w-4 h-4 text-[#38A9E6] shrink-0" />
-                <span className="whitespace-nowrap">
-                  {isAr ? "إلغاء مرن ومجاني" : "Free flexible cancellation"}
-                </span>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <Check className="w-4 h-4 text-[#F5BA41] shrink-0" />
-                <span className="whitespace-nowrap">
-                  {isAr ? "مرشدون مرخصون في الدوحة" : "Licensed Doha guides"}
-                </span>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <Check className="w-4 h-4 text-[#38A9E6] shrink-0" />
-                <span className="whitespace-nowrap">
-                  {isAr ? "تأكيد فوري للحجز" : "Instant confirmation"}
-                </span>
-              </div>
             </div>
           </div>
         </section>

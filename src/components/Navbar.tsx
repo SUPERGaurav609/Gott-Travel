@@ -224,20 +224,20 @@ export function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-[90] transition-all duration-300 ${
           isHeroMode
-            ? "bg-[#131B3A]/45 backdrop-blur-xl border-b border-white/15 shadow-[0_4px_24px_0_rgba(19,27,58,0.22)] py-2 sm:py-2.5 lg:py-3 text-white"
-            : "bg-white/95 backdrop-blur-2xl border-b border-slate-200/80 shadow-[0_4px_20px_rgba(29,38,75,0.06)] py-2 sm:py-2.5 text-[#1D264B]"
+            ? "bg-[#131B3A]/45 backdrop-blur-xl border-b border-white/15 shadow-[0_4px_24px_0_rgba(19,27,58,0.22)] py-1.5 sm:py-2 lg:py-2 text-white"
+            : "bg-white/95 backdrop-blur-2xl border-b border-slate-200/80 shadow-[0_4px_20px_rgba(29,38,75,0.06)] py-1.5 sm:py-2 text-[#1D264B]"
         }`}
       >
         <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-10 flex items-center justify-between gap-2 relative">
           {/* 1. LEFT: Brand Logo */}
           <Link href="/" className="shrink-0 flex items-center gap-2 group">
-            <div className="relative h-9 sm:h-10 md:h-11 lg:h-11 w-36 sm:w-44 md:w-52 lg:w-56">
+            <div className="relative h-12 sm:h-14 md:h-14 lg:h-16 w-40 sm:w-48 md:w-52 lg:w-64">
               <Image
                 src="/brand/logo-blue.png"
                 alt="GottQatar"
                 fill
                 priority
-                className={`object-contain object-left rtl:object-right transition-transform duration-300 scale-[1.05] sm:scale-[1.1] md:scale-[1.15] origin-left rtl:origin-right group-hover:scale-[1.2] ${
+                className={`object-contain object-left rtl:object-right transition-transform duration-300 scale-[1.15] sm:scale-[1.2] md:scale-[1.2] lg:scale-[1.25] origin-left rtl:origin-right group-hover:scale-[1.3] ${
                   isHeroMode
                     ? "brightness-0 invert drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]"
                     : ""
