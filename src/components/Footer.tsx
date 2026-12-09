@@ -23,22 +23,6 @@ function FacebookIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   );
 }
 
-function YoutubeIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33zM9.75 15.02V8.48l5.75 3.27-5.75 3.27z"/>
-    </svg>
-  );
-}
-
-function LinkedinIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1-2 2 2 2 0 0 1 2-2z"/>
-    </svg>
-  );
-}
-
 export function Footer() {
   const { language } = useLanguage();
 
@@ -109,24 +93,6 @@ export function Footer() {
               >
                 TT
               </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="YouTube"
-                className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 hover:text-white transition-colors text-white/70"
-              >
-                <YoutubeIcon className="w-3.5 h-3.5" />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 hover:text-white transition-colors text-white/70"
-              >
-                <LinkedinIcon className="w-3.5 h-3.5" />
-              </a>
             </div>
           </div>
 
@@ -193,16 +159,6 @@ export function Footer() {
               <li>
                 <Link href="/privacy" className="hover:text-cyan-300 transition-colors">
                   {language === "ar" ? "سياسة الخصوصية" : "Privacy"}
-                </Link>
-              </li>
-              <li>
-                <Link href="/cookies" className="hover:text-cyan-300 transition-colors">
-                  {language === "ar" ? "سياسة ملفات تعريف الارتباط" : "Cookie policy"}
-                </Link>
-              </li>
-              <li>
-                <Link href="/cookies#your-choices" className="hover:text-cyan-300 transition-colors">
-                  {language === "ar" ? "إعدادات الكوكيز" : "Cookie settings"}
                 </Link>
               </li>
             </ul>

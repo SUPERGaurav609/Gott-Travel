@@ -44,14 +44,6 @@ function getHomepageTourImage(tour: CatalogExperience): string {
   return CLEAN_IMAGE_OVERRIDES[tour.slug] ?? tour.image;
 }
 
-const SEARCH_CHIPS = [
-  { label: "Inland Sea Safari", labelAr: "سفاري خور العديد", term: "Desert Safari" },
-  { label: "Doha & Souq Waqif", labelAr: "الدوحة وسوق واقف", term: "Doha" },
-  { label: "Lusail Skyline", labelAr: "أفق مدينة لوسيل", term: "Lusail" },
-  { label: "Cultural & Museums", labelAr: "المتاحف والتراث", term: "Museum" },
-  { label: "Quad & Adventure", labelAr: "الدبابات والمغامرة", term: "Quad" }
-];
-
 const CATEGORIES = [
   {
     id: "Desert",
@@ -213,10 +205,6 @@ export default function HomePage() {
     }
   };
 
-  const handleChipClick = (term: string) => {
-    router.push(`/experiences?q=${encodeURIComponent(term)}`);
-  };
-
   const curatedTours = useMemo(() => {
     const allTours = catalogData as CatalogExperience[];
     const targetSlugs = CURATED_SLUGS_BY_TAB[activeTab] ?? CURATED_SLUGS_BY_TAB.highlights;
@@ -280,51 +268,28 @@ export default function HomePage() {
                 : "Your Doha-based travel partner for Inland Sea 4x4 safaris, cultural walks through Souq Waqif, and tailored Qatar journeys."}
             </p>
 
-            {/* Search Capsule */}
-            <div className="pt-1 max-w-2xl w-full">
-              <form
-                onSubmit={handleSearchSubmit}
-                className="bg-white/[0.13] hover:bg-white/[0.17] backdrop-blur-xl border border-white/25 rounded-2xl p-4 sm:p-5 shadow-[0_20px_50px_rgba(19,27,58,0.45)] transition-all"
-              >
-                <label className="block text-[10.5px] font-bold uppercase tracking-wider text-[#FAD375] mb-2.5">
-                  {isAr ? "ماذا تود أن تستكشف في قطر؟" : "WHERE WOULD YOU LIKE TO EXPLORE?"}
-                </label>
-
-                <div className="relative flex items-center">
-                  <Search className="absolute left-3.5 rtl:left-auto rtl:right-3.5 w-4 h-4 text-[#38A9E6] pointer-events-none" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={
-                      isAr
-                        ? "ابحث عن سفاري، الدوحة، لوسيل، أو متاحف..."
-                        : "Search Inland Sea, Lusail, Souq Waqif, or desert camp..."
-                    }
-                    suppressHydrationWarning
-                    className="w-full pl-10 pr-24 rtl:pl-24 rtl:pr-10 py-3 rounded-xl bg-[#131B3A]/75 hover:bg-[#131B3A]/85 focus:bg-[#131B3A] text-white placeholder-white/60 text-xs sm:text-sm border border-white/20 focus:outline-hidden focus:border-[#38A9E6] transition-all font-medium"
-                  />
-                  <button
-                    type="submit"
-                    className="absolute right-1.5 rtl:right-auto rtl:left-1.5 px-4 py-2 rounded-lg bg-[#38A9E6] hover:bg-[#0097CA] text-white text-xs font-bold transition-all shadow-sm cursor-pointer whitespace-nowrap"
-                  >
-                    {isAr ? "بحث" : "Search"}
-                  </button>
-                </div>
-
-                {/* Quick Chips */}
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  {SEARCH_CHIPS.map((chip) => (
-                    <button
-                      key={chip.label}
-                      type="button"
-                      onClick={() => handleChipClick(chip.term)}
-                      className="text-[11px] font-semibold text-white/90 bg-white/10 hover:bg-[#F5BA41] hover:text-[#131B3A] border border-white/20 hover:border-[#F5BA41] px-3 py-1 rounded-full transition-all cursor-pointer"
-                    >
-                      {isAr ? chip.labelAr : chip.label}
-                    </button>
-                  ))}
-                </div>
+            {/* Simple Search Bar */}
+            <div className="pt-2 max-w-xl w-full">
+              <form onSubmit={handleSearchSubmit} className="relative flex items-center">
+                <Search className="absolute left-4 rtl:left-auto rtl:right-4 w-4 h-4 text-[#38A9E6] pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={
+                    isAr
+                      ? "ابحث عن سفاري، الدوحة، لوسيل، أو متاحف..."
+                      : "Search tours, Inland Sea, Doha, Lusail..."
+                  }
+                  suppressHydrationWarning
+                  className="w-full pl-11 pr-28 rtl:pl-28 rtl:pr-11 py-3.5 rounded-full bg-[#131B3A]/80 hover:bg-[#131B3A]/90 focus:bg-[#131B3A] backdrop-blur-xl text-white placeholder-white/65 text-xs sm:text-sm border border-white/25 focus:outline-hidden focus:border-[#38A9E6] shadow-[0_16px_40px_rgba(19,27,58,0.45)] transition-all font-medium"
+                />
+                <button
+                  type="submit"
+                  className="absolute right-1.5 rtl:right-auto rtl:left-1.5 px-5 py-2.5 rounded-full bg-[#38A9E6] hover:bg-[#0097CA] text-white text-xs font-bold transition-all shadow-sm cursor-pointer whitespace-nowrap"
+                >
+                  {isAr ? "بحث" : "Search"}
+                </button>
               </form>
             </div>
           </div>

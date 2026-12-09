@@ -277,21 +277,21 @@ export function Navbar() {
               }}
               onMouseLeave={scheduleCloseExpMenu}
             >
-              <button
-                type="button"
+              <Link
+                href="/experiences"
                 onClick={() => {
                   clearHoverTimers();
                   setDestDropdownOpen(false);
                   setLangMenuOpen(false);
-                  if (openedByHoverRef.current === "exp" && expDropdownOpen) {
-                    openedByHoverRef.current = null;
-                    return;
-                  }
+                  setExpDropdownOpen(false);
                   openedByHoverRef.current = null;
-                  setExpDropdownOpen((prev) => !prev);
                 }}
                 className={`font-semibold text-[13.5px] lg:text-[14.5px] transition-colors inline-flex items-center gap-1.5 cursor-pointer py-1 ${
-                  isHeroMode
+                  pathname.startsWith("/experiences")
+                    ? isHeroMode
+                      ? "text-cyan-300 font-bold drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
+                      : "text-[#0097CA] font-bold"
+                    : isHeroMode
                     ? "text-white/90 hover:text-cyan-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]"
                     : "text-[#1D264B] hover:text-[#0097CA]"
                 }`}
@@ -303,7 +303,7 @@ export function Navbar() {
                     expDropdownOpen ? "rotate-180 text-[#0097CA]" : ""
                   }`}
                 />
-              </button>
+              </Link>
 
               {expDropdownOpen && (
                 <div
@@ -647,7 +647,7 @@ export function Navbar() {
 
             {/* Book Custom Tour CTA Button */}
             <Link
-              href="/contact"
+              href="/custom-tour"
               className={`hidden sm:inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-bold rounded-full px-3.5 py-2 transition-all whitespace-nowrap shadow-sm ${
                 isHeroMode
                   ? "bg-[#00A3C4] hover:bg-[#0284C7] text-white border border-cyan-300/30"
@@ -701,7 +701,7 @@ export function Navbar() {
           >
             <nav className="flex flex-col space-y-2">
               <Link
-                href="/contact"
+                href="/custom-tour"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full text-center py-2.5 px-4 rounded-xl bg-[#00A3C4] hover:bg-[#0284C7] text-white text-sm font-bold shadow-sm transition-colors mb-1"
               >
@@ -725,24 +725,46 @@ export function Navbar() {
                 {language === "ar" ? "الرئيسية" : "Home"}
               </Link>
 
-              {/* Experiences with Collapsible Submenu */}
+              {/* Experiences with Clickable Link & Collapsible Submenu */}
               <div>
-                <button
-                  type="button"
-                  onClick={() => setMobileExperiencesOpen(!mobileExperiencesOpen)}
-                  className={`w-full flex items-center justify-between text-base font-bold py-2 border-b ${
+                <div
+                  className={`w-full flex items-center justify-between text-base font-bold border-b ${
                     isHeroMode
-                      ? "text-white hover:text-cyan-300 border-white/10"
-                      : "text-black hover:text-[#0097CA] border-gray-100"
+                      ? "text-white border-white/10"
+                      : "text-black border-gray-100"
                   }`}
                 >
-                  <span>{language === "ar" ? "تجارب" : "Experiences"}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform ${
-                      mobileExperiencesOpen ? "rotate-180" : ""
+                  <Link
+                    href="/experiences"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex-1 py-2 transition-colors ${
+                      pathname.startsWith("/experiences")
+                        ? isHeroMode
+                          ? "text-cyan-300"
+                          : "text-[#0097CA]"
+                        : isHeroMode
+                        ? "hover:text-cyan-300"
+                        : "hover:text-[#0097CA]"
                     }`}
-                  />
-                </button>
+                  >
+                    {language === "ar" ? "تجارب" : "Experiences"}
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => setMobileExperiencesOpen(!mobileExperiencesOpen)}
+                    aria-label={language === "ar" ? "تبديل قائمة التجارب" : "Toggle experiences submenu"}
+                    aria-expanded={mobileExperiencesOpen}
+                    className={`p-2 -me-2 cursor-pointer transition-colors ${
+                      isHeroMode ? "hover:text-cyan-300" : "hover:text-[#0097CA]"
+                    }`}
+                  >
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform ${
+                        mobileExperiencesOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                </div>
 
                 {mobileExperiencesOpen && (
                   <div className="py-2.5 ps-3 space-y-3 animate-in fade-in duration-150">
