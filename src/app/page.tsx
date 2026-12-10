@@ -231,7 +231,7 @@ export default function HomePage() {
               poster="/brand/hero/home-hero.jpg"
               className="w-full h-full object-cover object-center"
             >
-              <source src="/gemini_generated_video_823d5096.mp4" type="video/mp4" />
+              <source src="/Gott%20Qatar%20Website%20Video.mp4" type="video/mp4" />
             </video>
             <div className="absolute inset-0 bg-gradient-to-t from-[#131B3A]/75 via-transparent to-[#131B3A]/40" />
           </div>
