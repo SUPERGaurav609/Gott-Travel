@@ -86,7 +86,7 @@ export default function CheckoutPage() {
     <div className="min-h-screen flex flex-col bg-[#FBFBFA]">
       <Navbar />
 
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 w-full">
         {isSubmitted ? (
           <div className="max-w-2xl mx-auto bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-gray-100 text-center space-y-6">
             <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
@@ -109,7 +109,7 @@ export default function CheckoutPage() {
 
             <div className="p-4 bg-gray-50 rounded-2xl border border-gray-100 text-left text-xs space-y-2 text-gray-700">
               <div className="font-bold text-[#0A1E3F]">Important Information:</div>
-              <p>• Your driver will contact you via WhatsApp (+971/international) 2 hours prior to pickup.</p>
+              <p>• Your driver will contact you via WhatsApp (+974/international) 2 hours prior to pickup.</p>
               <p>• Pickup Location: {hotelPickup || "To be confirmed via WhatsApp"}.</p>
               <p>• Free cancellation remains valid up to 24 hours prior to departure.</p>
             </div>
@@ -182,7 +182,7 @@ export default function CheckoutPage() {
                     <input
                       type="tel"
                       required
-                      placeholder="+971 50 123 4567"
+                      placeholder="+974 50 123 4567"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-medium focus:outline-hidden focus:border-[#00A3C4]"
@@ -194,7 +194,7 @@ export default function CheckoutPage() {
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Atlantis The Palm, Dubai"
+                      placeholder="e.g. Marsa Malaz Kempinski, Doha"
                       value={hotelPickup}
                       onChange={(e) => setHotelPickup(e.target.value)}
                       className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-medium focus:outline-hidden focus:border-[#00A3C4]"
