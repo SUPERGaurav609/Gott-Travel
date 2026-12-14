@@ -20,7 +20,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={language === "ar" ? "تواصل عبر واتساب" : "Chat on WhatsApp"}
-      className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs sm:text-sm shadow-[0_10px_28px_rgba(37,211,102,0.4)] hover:shadow-[0_14px_34px_rgba(37,211,102,0.55)] transition-all duration-200 hover:-translate-y-0.5"
+      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs sm:text-sm shadow-[0_10px_28px_rgba(37,211,102,0.4)] hover:shadow-[0_14px_34px_rgba(37,211,102,0.55)] transition-all duration-200 hover:-translate-y-0.5"
     >
       <svg
         viewBox="0 0 24 24"
