@@ -12,7 +12,7 @@
     "categoryId": "desert",
     "categoryName": "Desert Safari Tours",
     "categoryNameAr": "جولات سفاري الصحراء",
-    "price": 1800,
+    "price": 350,
     "currency": "QAR",
     "rating": 4.99,
     "reviewCount": 640,
@@ -79,7 +79,74 @@
       "Personal toiletries",
       "Quad biking rental"
     ],
-    "originalPrice": 2000
+    "originalPrice": 2000,
+    "pricingType": "per_person",
+    "groupPrice": 1400,
+    "groupSize": "1-4 Persons"
+  },
+  {
+    "id": "exp-under-water-diving-doha",
+    "slug": "under-water-diving-doha",
+    "title": "Under Water Diving",
+    "titleAr": "الغوص تحت الماء في الدوحة",
+    "shortDescription": "Explore Qatar coastal reefs and marine life with certified instructors, full diving gear, and guided underwater sessions.",
+    "shortDescriptionAr": "استكشف الشعاب المرجانية والحياة البحرية في قطر مع مدربين معتمدين ومعدات غوص كاملة.",
+    "destinationId": "dest-doha",
+    "destinationName": "Doha",
+    "destinationNameAr": "الدوحة",
+    "categoryId": "cat-desert-safari",
+    "categoryName": "Desert Safari Tours",
+    "categoryNameAr": "جولات السفاري والمغامرات",
+    "price": 999,
+    "pricingType": "per_person",
+    "groupPrice": 4000,
+    "groupSize": "1-4 Persons",
+    "currency": "QAR",
+    "rating": 4.9,
+    "reviewCount": 320,
+    "duration": "18 Hours",
+    "pickupIncluded": true,
+    "cancellationPolicy": "Free cancellation up to 24 hours in advance",
+    "cancellationPolicyAr": "إلغاء مجاني قبل 24 ساعة من الموعد",
+    "badge": "DST-05",
+    "badgeAr": "DST-05",
+    "images": [
+      "/images/adventure_jetski.jpg",
+      "/images/adventure_doha_fishing.jpg"
+    ],
+    "highlights": [
+      "Guided underwater diving experience in Doha coastal waters",
+      "Certified PADI/diving instructor supervision and safety briefing",
+      "Full diving equipment and safety gear included",
+      "Hotel pickup and drop-off from Doha"
+    ],
+    "itinerary": [
+      {
+        "time": "08:00 AM",
+        "title": "Pickup & Transfer",
+        "desc": "Pickup from your Doha hotel or residence and transfer to the dive center."
+      },
+      {
+        "time": "09:30 AM",
+        "title": "Safety Briefing & Gear Setup",
+        "desc": "Equipment fitting and underwater safety orientation with certified instructors."
+      },
+      {
+        "time": "10:30 AM",
+        "title": "Guided Underwater Dive",
+        "desc": "Explore clear waters and marine life under close instructor guidance."
+      }
+    ],
+    "inclusions": [
+      "Certified diving instructor",
+      "Full diving gear & wetsuit",
+      "Refreshments & water",
+      "Hotel pickup & drop-off in Doha"
+    ],
+    "exclusions": [
+      "Personal expenses",
+      "Underwater photo/video package (optional)"
+    ]
   },
   {
     "id": "half-day-desert-safari-inland-sea-qatar",
@@ -155,7 +222,10 @@
       "Quad bike rental",
       "Meals"
     ],
-    "originalPrice": 700
+    "originalPrice": 700,
+    "pricingType": "group",
+    "groupPrice": 600,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "parasailing-experience-in-doha",
@@ -170,7 +240,7 @@
     "categoryId": "adventure",
     "categoryName": "Adventure & Water Park Tours",
     "categoryNameAr": "مغامرات وحدائق مائية",
-    "price": 250,
+    "price": 150,
     "currency": "QAR",
     "rating": 4.93,
     "reviewCount": 580,
@@ -223,7 +293,10 @@
     "exclusions": [
       "Photo/video package (available on board)"
     ],
-    "originalPrice": 300
+    "originalPrice": 300,
+    "pricingType": "per_person",
+    "groupPrice": 600,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "desert-falls-water-adventure-park",
@@ -291,7 +364,10 @@
       "Food and beverage",
       "Go-karting & Laser tag tokens"
     ],
-    "originalPrice": 450
+    "originalPrice": 450,
+    "pricingType": "group",
+    "groupPrice": 400,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "snow-theme-park-qatar-snow-dunes",
@@ -357,7 +433,10 @@
     "exclusions": [
       "Personal food & hot chocolate drinks"
     ],
-    "originalPrice": 250
+    "originalPrice": 250,
+    "pricingType": "group",
+    "groupPrice": 200,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "fifa-stadiums-tour-4-hours",
@@ -372,7 +451,7 @@
     "categoryId": "city",
     "categoryName": "Qatar City Tours & Experiences",
     "categoryNameAr": "جولات وتجارب مدينة قطر",
-    "price": 350,
+    "price": 400,
     "currency": "QAR",
     "rating": 4.95,
     "reviewCount": 730,
@@ -430,7 +509,9 @@
       "Interior VIP locker room access",
       "Meals"
     ],
-    "originalPrice": 400
+    "pricingType": "group",
+    "groupPrice": 400,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exclusive-shopping-tour-4-hours",
@@ -445,7 +526,7 @@
     "categoryId": "city",
     "categoryName": "Qatar City Tours & Experiences",
     "categoryNameAr": "جولات وتجارب مدينة قطر",
-    "price": 200,
+    "price": 400,
     "currency": "QAR",
     "rating": 4.91,
     "reviewCount": 490,
@@ -503,7 +584,9 @@
       "Personal shopping expenses",
       "Gondola ride tickets"
     ],
-    "originalPrice": 250
+    "pricingType": "group",
+    "groupPrice": 400,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "banana-island-day-tour-doha",
@@ -518,7 +601,7 @@
     "categoryId": "city",
     "categoryName": "Qatar City Tours & Experiences",
     "categoryNameAr": "جولات وتجارب مدينة قطر",
-    "price": 300,
+    "price": 500,
     "currency": "QAR",
     "rating": 4.98,
     "reviewCount": 1650,
@@ -572,7 +655,9 @@
       "Motorized water sports (jet ski/banana boat)",
       "Spa treatments"
     ],
-    "originalPrice": 350
+    "pricingType": "per_person",
+    "groupPrice": 2000,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "katara-cultural-tour-2-hours",
@@ -644,7 +729,10 @@
     "exclusions": [
       "Personal cafe/restaurant expenses"
     ],
-    "originalPrice": 250
+    "originalPrice": 250,
+    "pricingType": "group",
+    "groupPrice": 200,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "sunrise-desert-safari",
@@ -721,7 +809,10 @@
       "Quad bike / buggy rental (optional add-on at camp)",
       "Gratuities for the driver"
     ],
-    "originalPrice": 800
+    "originalPrice": 800,
+    "pricingType": "group",
+    "groupPrice": 700,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "sunset-desert-safari",
@@ -798,7 +889,10 @@
       "Dinner (available on evening/full day tours)",
       "Quad bike rental"
     ],
-    "originalPrice": 800
+    "originalPrice": 800,
+    "pricingType": "group",
+    "groupPrice": 700,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "full-day-desert-safari-with-quad-bike-inland-sea",
@@ -881,7 +975,10 @@
       "Personal swimwear / towels",
       "Gratuities for the guide & camp staff"
     ],
-    "originalPrice": 1200
+    "originalPrice": 1200,
+    "pricingType": "group",
+    "groupPrice": 1000,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "doha-fishing-tour-10-hours",
@@ -957,7 +1054,10 @@
       "Specialized personal lunch meals (guests may bring food onboard)",
       "Gratuities for the boat crew"
     ],
-    "originalPrice": 2300
+    "originalPrice": 2300,
+    "pricingType": "per_person",
+    "groupPrice": 8000,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "meryal-waterpark-ultimate-water-adventure",
@@ -972,7 +1072,7 @@
     "categoryId": "adventure",
     "categoryName": "Adventure & Water Park Tours",
     "categoryNameAr": "مغامرات وحدائق مائية",
-    "price": 300,
+    "price": 200,
     "currency": "QAR",
     "rating": 4.98,
     "reviewCount": 1850,
@@ -1033,7 +1133,10 @@
       "Locker and towel rentals (available inside park)",
       "Private luxury cabana rental"
     ],
-    "originalPrice": 350
+    "originalPrice": 350,
+    "pricingType": "group",
+    "groupPrice": 200,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "jet-ski-adventure-in-doha",
@@ -1109,7 +1212,10 @@
       "Personal locker deposit (refundable)",
       "Photo and video package (optional purchase on site)"
     ],
-    "originalPrice": 350
+    "originalPrice": 350,
+    "pricingType": "per_person",
+    "groupPrice": 1200,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "panda-house-al-khor-with-zoo-tour-4-hours",
@@ -1178,7 +1284,10 @@
       "Food and personal refreshments at park kiosks",
       "Optional battery train ride tokens"
     ],
-    "originalPrice": 450
+    "originalPrice": 450,
+    "pricingType": "group",
+    "groupPrice": 400,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "dukhan-west-coast-tour-4-hours",
@@ -1252,7 +1361,10 @@
       "Meals and personal purchases",
       "Gratuities"
     ],
-    "originalPrice": 700
+    "originalPrice": 700,
+    "pricingType": "group",
+    "groupPrice": 600,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "purple-island-kayaking-tour-4-hours",
@@ -1326,7 +1438,10 @@
       "Swimwear and change of clothes (bring own)",
       "Gratuities"
     ],
-    "originalPrice": 550
+    "originalPrice": 550,
+    "pricingType": "group",
+    "groupPrice": 500,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "doha-city-tour-with-dhow-cruise-4-5-hours",
@@ -1341,7 +1456,7 @@
     "categoryId": "city-tours",
     "categoryName": "City & Cruise",
     "categoryNameAr": "جولات بحرية ومعالم",
-    "price": 200,
+    "price": 500,
     "currency": "QAR",
     "rating": 4.93,
     "reviewCount": 1150,
@@ -1400,7 +1515,9 @@
       "Meals and personal shopping purchases",
       "Gratuities for guide and boat captain"
     ],
-    "originalPrice": 250
+    "pricingType": "group",
+    "groupPrice": 500,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "zubara-north-coast-tour-with-kayaking-7-hours",
@@ -1415,7 +1532,7 @@
     "categoryId": "adventure",
     "categoryName": "Adventure & Nature",
     "categoryNameAr": "مغامرات وطبيعة",
-    "price": 350,
+    "price": 700,
     "currency": "QAR",
     "rating": 4.97,
     "reviewCount": 890,
@@ -1475,7 +1592,9 @@
       "Full lunch meal",
       "Gratuities"
     ],
-    "originalPrice": 400
+    "pricingType": "group",
+    "groupPrice": 700,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "doha-city-tour-with-desert-safari-7-hours",
@@ -1490,7 +1609,7 @@
     "categoryId": "desert",
     "categoryName": "City & Desert Combo",
     "categoryNameAr": "كومبو المدينة والصحراء",
-    "price": 500,
+    "price": 1000,
     "currency": "QAR",
     "rating": 4.98,
     "reviewCount": 2100,
@@ -1556,7 +1675,9 @@
       "Lunch meals",
       "Gratuities"
     ],
-    "originalPrice": 600
+    "pricingType": "group",
+    "groupPrice": 1000,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "sheikh-faisal-museum-camel-track-tour",
@@ -1571,7 +1692,7 @@
     "categoryId": "cultural",
     "categoryName": "Cultural & Heritage",
     "categoryNameAr": "الثقافة والتراث",
-    "price": 249,
+    "price": 500,
     "currency": "QAR",
     "rating": 4.9,
     "reviewCount": 520,
@@ -1625,8 +1746,10 @@
       "Personal meals and expenses",
       "Gratuities for guide and driver"
     ],
-    "originalPrice": 300,
-    "image": "/images/cat_cultural.jpg"
+    "image": "/images/cat_cultural.jpg",
+    "pricingType": "group",
+    "groupPrice": 500,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "full-day-museum-tour-6-hours",
@@ -1641,7 +1764,7 @@
     "categoryId": "cultural",
     "categoryName": "Cultural & Heritage",
     "categoryNameAr": "الثقافة والتراث",
-    "price": 450,
+    "price": 500,
     "currency": "QAR",
     "rating": 4.95,
     "reviewCount": 780,
@@ -1706,8 +1829,10 @@
       "Lunch meals",
       "Gratuities"
     ],
-    "originalPrice": 500,
-    "image": "/images/cat_historical.jpg"
+    "image": "/images/cat_historical.jpg",
+    "pricingType": "group",
+    "groupPrice": 500,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "museum-of-illusions-doha",
@@ -1722,7 +1847,7 @@
     "categoryId": "cultural",
     "categoryName": "Family & Attractions",
     "categoryNameAr": "عائلية ومعالم",
-    "price": 99,
+    "price": 400,
     "currency": "QAR",
     "rating": 4.85,
     "reviewCount": 1420,
@@ -1775,8 +1900,10 @@
       "Hotel transfers (can be added on request)",
       "Gift shop purchases"
     ],
-    "originalPrice": 120,
-    "image": "/images/tour_katara_cultural.jpg"
+    "image": "/images/tour_katara_cultural.jpg",
+    "pricingType": "group",
+    "groupPrice": 400,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "lusail-city-tour-4-hours",
@@ -1791,7 +1918,7 @@
     "categoryId": "city-tours",
     "categoryName": "City Sightseeing",
     "categoryNameAr": "جولات المدينة",
-    "price": 485,
+    "price": 500,
     "currency": "QAR",
     "rating": 4.92,
     "reviewCount": 840,
@@ -1852,7 +1979,10 @@
       "Gratuities for guide and driver"
     ],
     "originalPrice": 550,
-    "image": "/images/tour_lusail_city.jpg"
+    "image": "/images/tour_lusail_city.jpg",
+    "pricingType": "group",
+    "groupPrice": 500,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "full-day-doha-city-tour-6-hours",
@@ -1867,7 +1997,7 @@
     "categoryId": "city-tours",
     "categoryName": "City Sightseeing",
     "categoryNameAr": "جولات المدينة",
-    "price": 600,
+    "price": 500,
     "currency": "QAR",
     "rating": 4.96,
     "reviewCount": 1250,
@@ -1934,7 +2064,10 @@
       "Gratuities for guide and driver"
     ],
     "originalPrice": 700,
-    "image": "/images/tour_doha_city_fullday.jpg"
+    "image": "/images/tour_doha_city_fullday.jpg",
+    "pricingType": "group",
+    "groupPrice": 500,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "doha-express-city-tour-4-hours",
@@ -1949,7 +2082,7 @@
     "categoryId": "city-tours",
     "categoryName": "City Sightseeing",
     "categoryNameAr": "جولات المدينة",
-    "price": 446,
+    "price": 400,
     "currency": "QAR",
     "rating": 4.89,
     "reviewCount": 960,
@@ -2009,6 +2142,9 @@
       "Gratuities"
     ],
     "originalPrice": 500,
-    "image": "/images/tour_doha_express.jpg"
+    "image": "/images/tour_doha_express.jpg",
+    "pricingType": "group",
+    "groupPrice": 400,
+    "groupSize": "1-4 Persons"
   }
 ]

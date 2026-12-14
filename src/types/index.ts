@@ -43,6 +43,9 @@ export interface Experience {
   categoryNameAr?: string;
   price: number;
   originalPrice?: number;
+  pricingType?: "per_person" | "group";
+  groupPrice?: number;
+  groupSize?: string;
   currency: string;
   rating: number;
   reviewCount: number;
@@ -91,6 +94,9 @@ export interface CatalogExperience {
   timeOfDay: "morning" | "afternoon" | "evening" | "overnight";
   price: number;
   originalPrice?: number | null;
+  pricingType?: "per_person" | "group";
+  groupPrice?: number;
+  groupSize?: string;
   savePercent: number;
   rating: number;
   reviews: number;

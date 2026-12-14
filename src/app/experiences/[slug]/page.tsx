@@ -104,26 +104,24 @@ function TourDetailContent({ experience }: { experience: Experience }) {
 
   // Booking state
   const [selectedDate, setSelectedDate] = useState("2026-11-20");
-  const [selectedTime, setSelectedTime] = useState(
-    experience.itinerary[0]?.time || "14:00 PM"
-  );
-  const [adults, setAdults] = useState(2);
-  const [childrenCount, setChildrenCount] = useState(0);
+  const [adults, setAdults] = useState(1);
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
 
-  const pricePerAdult = experience.price;
-  const pricePerChild = Math.round(experience.price * 0.7);
-  const totalCostAed = adults * pricePerAdult + childrenCount * pricePerChild;
+  const isGroupTour = experience.pricingType === "group";
+  const unitPrice = experience.price;
+  const totalCostAed = isGroupTour
+    ? Math.max(1, Math.ceil(adults / 4)) * unitPrice
+    : adults * unitPrice;
 
   const handleAddToCart = () => {
-    const bookingId = `${experience.id}-${selectedDate}-${selectedTime.replace(/[^a-zA-Z0-9]/g, "")}`;
+    const bookingId = `${experience.id}-${selectedDate}-${adults}`;
     addItem({
       id: bookingId,
       experience,
       date: selectedDate,
-      timeSlot: selectedTime,
+      timeSlot: "",
       adults,
-      children: childrenCount,
+      children: 0,
       totalPrice: totalCostAed,
     });
   };
@@ -360,16 +358,27 @@ function TourDetailContent({ experience }: { experience: Experience }) {
               <div className="sticky top-24 bg-white rounded-2xl border border-gray-200 p-6 shadow-xl space-y-6">
                 <div>
                   <span className="text-xs text-gray-500 uppercase tracking-wider font-semibold">
-                    {language === "ar" ? "السعر يبدأ من" : "Starting from"}
+                    {isGroupTour
+                      ? language === "ar" ? "سعر المجموعة" : "Group Tour Price"
+                      : language === "ar" ? "السعر يبدأ من" : "Starting from"}
                   </span>
                   <div className="flex items-baseline gap-2 mt-1">
                     <span className="text-3xl font-extrabold text-[#0A1E3F]">
                       {formatPrice(experience.price)}
                     </span>
-                    <span className="text-xs text-gray-500">
-                      / {language === "ar" ? "للشخص" : "per person"}
+                    <span className="text-xs text-gray-500 font-medium">
+                      {isGroupTour
+                        ? language === "ar" ? "/ 1-4 أشخاص (مجموعة)" : "/ 1-4 Persons (Group)"
+                        : language === "ar" ? "/ للشخص" : "/ per person"}
                     </span>
                   </div>
+                  {!isGroupTour && experience.groupPrice && (
+                    <div className="mt-1.5 text-[11px] font-semibold text-[#00A3C4]">
+                      {language === "ar"
+                        ? `مجموعة 1-4 أشخاص: ${formatPrice(experience.groupPrice)}`
+                        : `Group of 1-4 Persons: ${formatPrice(experience.groupPrice)}`}
+                    </div>
+                  )}
                 </div>
 
                 <div className="space-y-4 pt-4 border-t border-gray-100">
@@ -387,32 +396,19 @@ function TourDetailContent({ experience }: { experience: Experience }) {
                     />
                   </div>
 
-                  {/* Time Slot Selection */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-gray-700 flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#00A3C4]" />
-                      {language === "ar" ? "وقت الانطلاق" : "Departure Time"}
-                    </label>
-                    <select
-                      value={selectedTime}
-                      onChange={(e) => setSelectedTime(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-medium text-gray-800 focus:outline-hidden focus:border-[#00A3C4]"
-                    >
-                      <option value="09:00 AM">09:00 AM (Morning Safari)</option>
-                      <option value="14:00 PM">02:00 PM (Sunset Safari)</option>
-                      <option value="16:00 PM">04:00 PM (Evening Safari)</option>
-                    </select>
-                  </div>
-
                   {/* Guests Counter */}
                   <div className="space-y-2 pt-2">
                     <div className="flex items-center justify-between">
                       <div className="text-xs">
                         <div className="font-bold text-gray-800">
-                          {language === "ar" ? "البالغين" : "Adults"}
+                          {isGroupTour
+                            ? language === "ar" ? "عدد الأشخاص (مجموعة 1-4)" : "Persons (1-4 Group)"
+                            : language === "ar" ? "عدد الأشخاص" : "Persons"}
                         </div>
                         <div className="text-gray-400 text-[11px]">
-                          {formatPrice(pricePerAdult)}
+                          {isGroupTour
+                            ? `${formatPrice(unitPrice)} / 1-4 Persons`
+                            : `${formatPrice(unitPrice)} / person`}
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
@@ -429,36 +425,6 @@ function TourDetailContent({ experience }: { experience: Experience }) {
                         <button
                           type="button"
                           onClick={() => setAdults(adults + 1)}
-                          className="w-7 h-7 rounded-lg border border-gray-200 flex items-center justify-center text-xs font-bold hover:bg-gray-50"
-                        >
-                          +
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div className="text-xs">
-                        <div className="font-bold text-gray-800">
-                          {language === "ar" ? "الأطفال (تحت 12)" : "Children (<12)"}
-                        </div>
-                        <div className="text-gray-400 text-[11px]">
-                          {formatPrice(pricePerChild)}
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setChildrenCount(Math.max(0, childrenCount - 1))}
-                          className="w-7 h-7 rounded-lg border border-gray-200 flex items-center justify-center text-xs font-bold hover:bg-gray-50"
-                        >
-                          -
-                        </button>
-                        <span className="w-6 text-center text-xs font-bold">
-                          {childrenCount}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => setChildrenCount(childrenCount + 1)}
                           className="w-7 h-7 rounded-lg border border-gray-200 flex items-center justify-center text-xs font-bold hover:bg-gray-50"
                         >
                           +

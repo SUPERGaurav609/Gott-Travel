@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
       Amount: numericAmount.toFixed(2),
       FirstName: firstName,
       LastName: lastName,
-      Phone: phone.trim(),
+      Phone: phone.replace(/[\s()-]/g, "").trim(),
       Email: email.trim(),
       Street: (hotelPickup || "Doha").trim().slice(0, 100),
       City: "Doha",

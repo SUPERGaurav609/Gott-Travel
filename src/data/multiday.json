@@ -10,10 +10,13 @@
     "durationAr": "18 ساعة / مبيت في المخيم",
     "rating": 4.99,
     "reviews": 640,
-    "price": 459.18,
+    "price": 350,
     "currency": "QAR",
     "nextDate": "Daily",
-    "image": "/images/desert_safari_overnight.jpg"
+    "image": "/images/desert_safari_overnight.jpg",
+    "pricingType": "per_person",
+    "groupPrice": 1400,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-full-day-desert-safari-quad",
@@ -26,10 +29,13 @@
     "durationAr": "يوم كامل (8 ساعات)",
     "rating": 4.99,
     "reviews": 980,
-    "price": 255.10,
+    "price": 1000,
     "currency": "QAR",
     "nextDate": "Daily",
-    "image": "/images/desert_safari_fullday_atv.jpg"
+    "image": "/images/desert_safari_fullday_atv.jpg",
+    "pricingType": "group",
+    "groupPrice": 1000,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-doha-fishing-tour-10h",
@@ -42,9 +48,12 @@
     "durationAr": "يوم كامل (10 ساعات)",
     "rating": 4.96,
     "reviews": 520,
-    "price": 510.20,
+    "price": 2000,
     "currency": "QAR",
     "nextDate": "Daily",
-    "image": "/images/adventure_doha_fishing.jpg"
+    "image": "/images/adventure_doha_fishing.jpg",
+    "pricingType": "per_person",
+    "groupPrice": 8000,
+    "groupSize": "1-4 Persons"
   }
 ]

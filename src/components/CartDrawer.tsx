@@ -77,12 +77,14 @@ export function CartDrawer() {
                   </span>
                   <span className="flex items-center gap-1">
                     <Users className="w-3.5 h-3.5 text-[#00A3C4]" />
-                    {item.adults} Adults {item.children > 0 && `• ${item.children} Children`}
+                    {item.adults} {item.adults === 1 ? "Person" : "Persons"}
                   </span>
                 </div>
 
                 <div className="flex justify-between items-center mt-1 pt-2 border-t border-gray-200/60">
-                  <span className="text-xs text-gray-500">{item.timeSlot}</span>
+                  <span className="text-xs text-gray-500">
+                    {item.experience.pricingType === "group" ? "1-4 Persons Group" : "Per Person"}
+                  </span>
                   <span className="text-sm font-bold text-[#0A1E3F]">
                     {formatPrice(item.totalPrice)}
                   </span>

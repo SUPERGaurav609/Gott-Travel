@@ -105,10 +105,15 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
         {/* Price & Action */}
         <div className="mt-4 flex items-center justify-between">
           <div>
-            <span className="text-[11px] text-gray-400 block leading-none">{t.fromPrice}</span>
+            <span className="text-[11px] text-gray-400 block leading-none">
+              {experience.pricingType === "group" ? "Group (1-4 Persons)" : t.fromPrice}
+            </span>
             <div className="flex items-baseline gap-1.5 mt-0.5">
               <span className="text-lg font-extrabold text-[#0A1E3F]">
                 {formatPrice(experience.price)}
+              </span>
+              <span className="text-[10px] font-medium text-gray-500">
+                {experience.pricingType === "group" ? "/ group" : "/ person"}
               </span>
               {experience.originalPrice && (
                 <span className="text-xs text-gray-400 line-through">

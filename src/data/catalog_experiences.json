@@ -11,7 +11,7 @@
     "duration": "18h",
     "durationBucket": "multi-day",
     "timeOfDay": "afternoon",
-    "price": 1800,
+    "price": 350,
     "originalPrice": 2000,
     "savePercent": 0,
     "rating": 4.99,
@@ -23,7 +23,37 @@
     "departsDubai": false,
     "image": "/images/desert_safari_overnight.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "per_person",
+    "groupPrice": 1400,
+    "groupSize": "1-4 Persons"
+  },
+  {
+    "id": "exp-under-water-diving-doha",
+    "slug": "under-water-diving-doha",
+    "title": "Under Water Diving",
+    "titleAr": "الغوص تحت الماء في الدوحة",
+    "destination": "Doha",
+    "destinationAr": "الدوحة",
+    "category": "Desert Safari Tours",
+    "categoryAr": "جولات السفاري والمغامرات",
+    "duration": "18 Hours",
+    "durationBucket": "overnight",
+    "timeOfDay": "morning",
+    "price": 999,
+    "originalPrice": null,
+    "pricingType": "per_person",
+    "groupPrice": 4000,
+    "groupSize": "1-4 Persons",
+    "savePercent": 0,
+    "rating": 4.9,
+    "reviews": 320,
+    "badges": [
+      "DST-05"
+    ],
+    "departsDubai": false,
+    "image": "/images/adventure_jetski.jpg",
+    "bestseller": false
   },
   {
     "id": "exp-half-day-desert-safari-qatar",
@@ -49,7 +79,10 @@
     "departsDubai": false,
     "image": "/images/desert_safari_halfday.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "group",
+    "groupPrice": 600,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-parasailing-experience-doha",
@@ -63,7 +96,7 @@
     "duration": "1h",
     "durationBucket": "under-3h",
     "timeOfDay": "afternoon",
-    "price": 250,
+    "price": 150,
     "originalPrice": 300,
     "savePercent": 0,
     "rating": 4.93,
@@ -75,7 +108,10 @@
     "departsDubai": false,
     "image": "/images/water_parasailing_doha.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "per_person",
+    "groupPrice": 600,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-desert-falls-waterpark",
@@ -101,7 +137,10 @@
     "departsDubai": false,
     "image": "/images/park_desert_falls.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "group",
+    "groupPrice": 400,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-snow-theme-park-qatar",
@@ -127,7 +166,10 @@
     "departsDubai": false,
     "image": "/images/park_snow_dunes.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "group",
+    "groupPrice": 200,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-fifa-stadiums-tour",
@@ -141,8 +183,7 @@
     "duration": "4h",
     "durationBucket": "3-6h",
     "timeOfDay": "morning",
-    "price": 350,
-    "originalPrice": 400,
+    "price": 400,
     "savePercent": 0,
     "rating": 4.95,
     "reviews": 730,
@@ -153,7 +194,10 @@
     "departsDubai": false,
     "image": "/images/tour_fifa_stadiums.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "group",
+    "groupPrice": 400,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-exclusive-shopping-tour",
@@ -167,8 +211,7 @@
     "duration": "4h",
     "durationBucket": "3-6h",
     "timeOfDay": "afternoon",
-    "price": 200,
-    "originalPrice": 250,
+    "price": 400,
     "savePercent": 0,
     "rating": 4.91,
     "reviews": 490,
@@ -179,7 +222,10 @@
     "departsDubai": false,
     "image": "/images/tour_shopping_luxury.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "group",
+    "groupPrice": 400,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-banana-island-day-tour",
@@ -193,8 +239,7 @@
     "duration": "6h",
     "durationBucket": "3-6h",
     "timeOfDay": "morning",
-    "price": 300,
-    "originalPrice": 350,
+    "price": 500,
     "savePercent": 0,
     "rating": 4.98,
     "reviews": 1650,
@@ -205,7 +250,10 @@
     "departsDubai": false,
     "image": "/images/tour_banana_island.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "per_person",
+    "groupPrice": 2000,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-katara-cultural-tour",
@@ -231,7 +279,10 @@
     "departsDubai": false,
     "image": "/images/tour_katara_cultural.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "group",
+    "groupPrice": 200,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-sunrise-desert-safari",
@@ -257,7 +308,10 @@
     "departsDubai": false,
     "image": "/images/desert_safari_sunrise.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "group",
+    "groupPrice": 700,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-sunset-desert-safari",
@@ -283,7 +337,10 @@
     "departsDubai": false,
     "image": "/images/desert_safari_sunset.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "group",
+    "groupPrice": 700,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-full-day-desert-safari-quad",
@@ -309,7 +366,10 @@
     "departsDubai": false,
     "image": "/images/desert_safari_fullday_atv.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "group",
+    "groupPrice": 1000,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-doha-fishing-tour-10h",
@@ -335,7 +395,10 @@
     "departsDubai": false,
     "image": "/images/adventure_doha_fishing.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "per_person",
+    "groupPrice": 8000,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-meryal-waterpark-adventure",
@@ -349,7 +412,7 @@
     "duration": "8h",
     "durationBucket": "full-day",
     "timeOfDay": "morning",
-    "price": 300,
+    "price": 200,
     "originalPrice": 350,
     "savePercent": 0,
     "rating": 4.98,
@@ -361,7 +424,10 @@
     "departsDubai": false,
     "image": "/images/adventure_meryal_waterpark.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "group",
+    "groupPrice": 200,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-jet-ski-adventure-doha",
@@ -387,7 +453,10 @@
     "departsDubai": false,
     "image": "/images/adventure_jet_ski.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "per_person",
+    "groupPrice": 1200,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-panda-house-al-khor",
@@ -413,7 +482,10 @@
     "departsDubai": false,
     "image": "/images/beyond_panda_house.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "group",
+    "groupPrice": 400,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-dukhan-west-coast",
@@ -439,7 +511,10 @@
     "departsDubai": false,
     "image": "/images/beyond_dukhan_west_coast.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "group",
+    "groupPrice": 600,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-purple-island-kayaking",
@@ -465,7 +540,10 @@
     "departsDubai": false,
     "image": "/images/beyond_purple_island.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "group",
+    "groupPrice": 500,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-doha-city-tour-dhow-cruise",
@@ -479,8 +557,7 @@
     "duration": "4.5h",
     "durationBucket": "3-6h",
     "timeOfDay": "afternoon",
-    "price": 200,
-    "originalPrice": 250,
+    "price": 500,
     "savePercent": 0,
     "rating": 4.93,
     "reviews": 1150,
@@ -491,7 +568,10 @@
     "departsDubai": false,
     "image": "/images/combo_dhow_cruise.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "group",
+    "groupPrice": 500,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-zubara-north-coast-kayaking",
@@ -505,8 +585,7 @@
     "duration": "7h",
     "durationBucket": "6-12h",
     "timeOfDay": "morning",
-    "price": 350,
-    "originalPrice": 400,
+    "price": 700,
     "savePercent": 0,
     "rating": 4.97,
     "reviews": 890,
@@ -517,7 +596,10 @@
     "departsDubai": false,
     "image": "/images/combo_zubara_kayaking.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "group",
+    "groupPrice": 700,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-doha-city-tour-desert-safari",
@@ -531,8 +613,7 @@
     "duration": "7h",
     "durationBucket": "6-12h",
     "timeOfDay": "morning",
-    "price": 500,
-    "originalPrice": 600,
+    "price": 1000,
     "savePercent": 0,
     "rating": 4.98,
     "reviews": 2100,
@@ -543,7 +624,10 @@
     "departsDubai": false,
     "image": "/images/combo_city_desert_safari.jpg",
     "bestseller": true,
-    "currency": "QAR"
+    "currency": "QAR",
+    "pricingType": "group",
+    "groupPrice": 1000,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-sheikh-faisal-museum-camel-track",
@@ -557,8 +641,7 @@
     "duration": "4h",
     "durationBucket": "3-6h",
     "timeOfDay": "morning",
-    "price": 249,
-    "originalPrice": 300,
+    "price": 500,
     "savePercent": 0,
     "rating": 4.9,
     "reviews": 520,
@@ -571,7 +654,10 @@
     "currency": "QAR",
     "images": [
       "/images/cat_cultural.jpg"
-    ]
+    ],
+    "pricingType": "group",
+    "groupPrice": 500,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-full-day-museum-tour-6h",
@@ -585,8 +671,7 @@
     "duration": "6h",
     "durationBucket": "6-12h",
     "timeOfDay": "morning",
-    "price": 450,
-    "originalPrice": 500,
+    "price": 500,
     "savePercent": 0,
     "rating": 4.95,
     "reviews": 780,
@@ -599,7 +684,10 @@
     "currency": "QAR",
     "images": [
       "/images/cat_historical.jpg"
-    ]
+    ],
+    "pricingType": "group",
+    "groupPrice": 500,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-museum-of-illusions-doha",
@@ -613,8 +701,7 @@
     "duration": "2h",
     "durationBucket": "under-3h",
     "timeOfDay": "morning",
-    "price": 99,
-    "originalPrice": 120,
+    "price": 400,
     "savePercent": 0,
     "rating": 4.85,
     "reviews": 1420,
@@ -627,7 +714,10 @@
     "currency": "QAR",
     "images": [
       "/images/tour_katara_cultural.jpg"
-    ]
+    ],
+    "pricingType": "group",
+    "groupPrice": 400,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-lusail-city-tour-4h",
@@ -641,7 +731,7 @@
     "duration": "4h",
     "durationBucket": "3-6h",
     "timeOfDay": "morning",
-    "price": 485,
+    "price": 500,
     "originalPrice": 550,
     "savePercent": 0,
     "rating": 4.92,
@@ -655,7 +745,10 @@
     "currency": "QAR",
     "images": [
       "/images/tour_lusail_city.jpg"
-    ]
+    ],
+    "pricingType": "group",
+    "groupPrice": 500,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-full-day-doha-city-tour-6h",
@@ -669,7 +762,7 @@
     "duration": "6h",
     "durationBucket": "6-12h",
     "timeOfDay": "morning",
-    "price": 600,
+    "price": 500,
     "originalPrice": 700,
     "savePercent": 0,
     "rating": 4.96,
@@ -683,7 +776,10 @@
     "currency": "QAR",
     "images": [
       "/images/tour_doha_city_fullday.jpg"
-    ]
+    ],
+    "pricingType": "group",
+    "groupPrice": 500,
+    "groupSize": "1-4 Persons"
   },
   {
     "id": "exp-doha-express-city-tour-4h",
@@ -697,7 +793,7 @@
     "duration": "4h",
     "durationBucket": "3-6h",
     "timeOfDay": "morning",
-    "price": 446,
+    "price": 400,
     "originalPrice": 500,
     "savePercent": 0,
     "rating": 4.89,
@@ -711,6 +807,9 @@
     "currency": "QAR",
     "images": [
       "/images/tour_doha_express.jpg"
-    ]
+    ],
+    "pricingType": "group",
+    "groupPrice": 400,
+    "groupSize": "1-4 Persons"
   }
 ]

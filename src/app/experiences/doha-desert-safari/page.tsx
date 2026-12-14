@@ -18,7 +18,7 @@ export default function DohaDesertSafariPage() {
       heroImage="/images/dest_doha.jpg"
       toursCount={6}
       averageRating={4.9}
-      lowestPrice={49.0}
+      lowestPrice={200}
     />
   );
 }

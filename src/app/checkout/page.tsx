@@ -288,11 +288,13 @@ export default function CheckoutPage() {
                       </span>
                       <span className="flex items-center gap-1">
                         <Users className="w-3.5 h-3.5 text-[#00A3C4]" />
-                        {item.adults} Adults {item.children > 0 && `• ${item.children} Ch.`}
+                        {item.adults} {item.adults === 1 ? "Person" : "Persons"}
                       </span>
                     </div>
                     <div className="flex justify-between items-center pt-1">
-                      <span className="text-gray-400">{item.timeSlot}</span>
+                      <span className="text-gray-400">
+                        {item.experience.pricingType === "group" ? "1-4 Persons Group" : "Per Person"}
+                      </span>
                       <span className="font-bold text-[#0A1E3F]">{formatPrice(item.totalPrice)}</span>
                     </div>
                   </div>

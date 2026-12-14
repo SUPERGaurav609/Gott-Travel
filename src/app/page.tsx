@@ -153,7 +153,7 @@ const SIGNATURE_ESCAPES = [
     badgeAr: "تجربة مميزة",
     rating: 4.95,
     reviews: 1420,
-    price: 1800,
+    price: 350,
     image: "/images/desert_safari_overnight.jpg"
   },
   {
@@ -181,7 +181,7 @@ const SIGNATURE_ESCAPES = [
     badgeAr: "مرشد خاص",
     rating: 4.90,
     reviews: 840,
-    price: 550,
+    price: 500,
     image: "/images/tour_lusail_city.jpg"
   }
 ];
@@ -194,6 +194,14 @@ export default function HomePage() {
 
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState<string>("highlights");
+
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("statusId") || params.get("wc-api") === "wc_gateway_skipcash_check") {
+      router.replace(`/checkout${window.location.search}`);
+    }
+  }, [router]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
