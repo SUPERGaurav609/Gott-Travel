@@ -181,11 +181,38 @@ export default function ContactUsPage() {
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (firstName && email && message) {
+    if (!firstName || !email || !message) return;
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      const res = await fetch("/api/contacts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          reason,
+          firstName,
+          lastName,
+          email,
+          phone,
+          message,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.success) {
+        setSubmitError(data?.error || "Failed to send message. Please try again.");
+        setSubmitting(false);
+        return;
+      }
       setSubmitted(true);
+    } catch {
+      setSubmitError("Network error while sending message. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -553,13 +580,28 @@ export default function ContactUsPage() {
                     />
                   </div>
 
+                  {submitError && (
+                    <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+                      {submitError}
+                    </div>
+                  )}
+
                   {/* Submit Button */}
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="px-8 py-3 rounded-full bg-[#0097CA] hover:bg-[#0083B0] text-white text-xs font-bold transition-all shadow-sm hover:shadow-md cursor-pointer inline-flex items-center gap-2"
+                      disabled={submitting}
+                      className="px-8 py-3 rounded-full bg-[#0097CA] hover:bg-[#0083B0] disabled:opacity-60 text-white text-xs font-bold transition-all shadow-sm hover:shadow-md cursor-pointer inline-flex items-center gap-2"
                     >
-                      <span>{language === "ar" ? "إرسال الرسالة" : "Send message"}</span>
+                      <span>
+                        {submitting
+                          ? language === "ar"
+                            ? "جاري الإرسال..."
+                            : "Sending..."
+                          : language === "ar"
+                          ? "إرسال الرسالة"
+                          : "Send message"}
+                      </span>
                     </button>
                   </div>
                 </form>
